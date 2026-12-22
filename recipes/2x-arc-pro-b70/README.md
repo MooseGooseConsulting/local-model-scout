@@ -21,14 +21,17 @@ Newest first. Models with a recipe are linked.
 
 - 2026-12-21 **[NemoChonk Nano 95B A7B](nemochonk-nano-95b-a7b.md)** (Mistral): tried on xe-serve and on B-Line. On xe-serve it passed 2 of 2 terminal tasks and one 253K-token prompt. Recipe written, on B-Line for two sessions; its commands are untested.
 - 2026-12-21 **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md)** (Meta): tried on xe-serve, B-Line and llama.cpp. Terminal tasks passed, but it lost track of facts in long prompts: 1 of 4 at 123K tokens on B-Line, 0 of 1 at 253K on xe-serve. The llama.cpp run timed out. Failure written up.
-- 2026-12-21 **[Nemotron-Labs-Cascade-3-30B-A3B](cascade-3-30b-a3b.md):** new, fits with room to spare. Untested. Only the maker's scores for the full model, about level with Qwen4 or below.
+- 2026-12-21 **[Nemotron-Labs-Cascade-3-30B-A3B](cascade-3-30b-a3b.md):** new, should fit with room to spare (33.6 GB of weights). Untested. Only the maker's scores for the full model, about level with Qwen4 or below.
 - 2026-12-21 **Matilda Quokka 1 40B:** passed over for now. Maker's scores only, a dense 40B (slower per token), and a new architecture needing patched engines.
 - 2026-12-21 **Sage-Evolve-35B:** passed over for now. Maker's scores only. Claims strong long-context recall, so worth a look if someone independent confirms it.
 - 2026-12-21 **edama-petit 31B A3B:** passed over. Japanese-focused research preview, maker's scores only.
-- 2026-12-21 **Qwen4-35B fine-tunes and repacks** (Swift, ThinkingCap, Disciplined, Pack of Pups) and **Loyal 6GB:** passed over. Variants of models already covered, with no independent tests found.
-- 2026-12-21 **Inkling 2 Mini Base, Olmo Research Preview 72B:** passed over. Base models, not agents.
-- 2026-12-21 **Small or single-purpose models** (MolmoWeb 2, Granite Switch 4.2, Nemotron 3.5 Decision 8B, Clef 2, jina-decision, O11y-1 Flash, Nanbeige4.3-3B, Viridian, Dust, Bienenelfe Mini, Relic Y2K): passed over. Not general coding agents for this machine.
-- 2026-12-21 **DeepSeek-V4.1-Flash-1214, Mistral 5 Flash, Hydra 1 Flash, INTELLECT-4, Nex-N3, Nex-IC:** too big, about 180B to 763B parameters against 64 GB of card memory.
+- 2026-12-21 **Swift-Qwen4, ThinkingCap-Qwen4** (Qwen4 fine-tunes that think less): not tried, worth a look. In one group's own agent test on a Mac, with a 180 s limit per task, they scored [92 and 87 against 82 for stock Qwen4](https://gremlinlabs.com/blog/henchbench-testing-20-local-models-agentic-assistant-work), and Swift was [quicker than ThinkingCap on an RTX 5090](https://github.com/mxfp0/Qwen4-35B-A3B-NVFP4-RTX-5090/pull/11). No copy for this machine's Qwen4 engine was looked for.
+- 2026-12-21 **Pack of Pups, Loyal 6GB** (very small ternary copies): passed over; this machine has room for bigger ones. One tester's Pups copy [finished 1 of 4 big builds against 4 of 4](https://zolotube.com/watch?v=7F0lFda-B8Q) for 4-bit Qwen4.
+- 2026-12-21 **Disciplined-Qwen4, Darwin 35B and other Qwen4 repacks:** passed over, not checked further.
+- 2026-12-21 **BerryLM OS 18B-A3B:** passed over. Russian and English, maker's scores only, about level with Qwen3.6-35B.
+- 2026-12-21 **Inkling 2 Mini Base, Olmo Research Preview 72B, Youtu-VL-A4B Base:** passed over. Base models, not agents.
+- 2026-12-21 **Small or single-purpose models** (MolmoWeb 2, Granite Switch 4.2, Nemotron 3.5 Decision 8B, Clef 2, jina-decision, O11y-1 Flash, Nanbeige4.3-3B, Viridian, Dust, Bienenelfe Mini, Relic Y2K, SmolSwarm 9B, Sage-Decision 1.5, Realtime1-Mini-Thinker): passed over. Not general coding agents for this machine.
+- 2026-12-21 **DeepSeek-V4.1-Flash-1214, Mistral 5 Flash, Hydra 1 Flash, INTELLECT-4, Nex-N3, Nex-IC, Nex-IC-Flash:** too big, about 180B to 763B parameters against 64 GB of card memory.
 - 2026-12-15 **[Qwen4-35B-A3B](qwen4-35b-a3b.md):** working, on both cards.
 - 2026-12-15 **MiniCPM5-15B-A2.5B:** passed over. Clearly weaker in independent tests (110 of 129).
 - 2026-12-15 **ZAYA1.5-8B-Diffusion:** passed over. Weak at long context, and it loses its speed advantage outside the hardware it was built for.

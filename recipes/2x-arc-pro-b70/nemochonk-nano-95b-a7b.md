@@ -3,7 +3,7 @@
 **Status:** untested. The model has passed here on xe-serve, but that setup wasn't recorded, and the commands below (B-Line) haven't been run here.
 **Date:** 2026-12-21
 
-**License:** Mistral 5 Ecosystem Open-Weight License, not plain MIT. A separate commercial license is required, for any use including internal, if you or an affiliate run a Model-as-a-Service business or have over US$1 billion in annual revenue. Temporary testing and evaluation are exempt. Summary: https://isdept.ai/insights/open-weight-models/
+**License:** Mistral 5 Ecosystem Open-Weight License, not plain MIT. If you or an affiliate run a Model-as-a-Service business, or have over US$1 billion in revenue over 12 months, you need a separate commercial license before any use. Temporary internal testing and evaluation are exempt. https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
 
 ## Checkpoint
 - `nxtlvltech/NemoChonk-Nano-95B-A7B-B-Line-MXFP4-Q8`, branch `main`, revision `31049b1315bd941241a7b3afa489578dd1d066cb`. 51.3 GiB including the `mtp/` drafter. Seen 2026-12-21.
@@ -41,6 +41,8 @@ build/xenithium-server \
   --drafter 0 --graphs 1 --warmup 1
 ```
 
+The guide gives no readiness check; wait for the log to say it is listening, then use the request under Check it. The guide also doesn't say whether `--context` is per slot or shared by all slots. **Confirm each session really gets 262,144**, and double it if it is shared. The authors measured 25.2 GiB per card for plain decoding on two B70s, at their own settings.
+
 This machine has no direct card-to-card transfer. B-Line has a host-memory mode (`XEN_P2P_MODE=host`); whether it is picked automatically wasn't checked.
 
 ## Check it
@@ -53,6 +55,7 @@ Terminal-Bench 2.0 through Harbor, as used for Qwen4. Not run with these command
 - **2026-12-21** (from the machine page): on xe-serve, 2 of 2 terminal tasks and one 253K-token prompt passed. Also tried on B-Line; no result was recorded. Versions and commands weren't recorded.
 
 ## Problems and fixes
+- **System memory, check first:** the pack is 51.3 GiB, this machine has 30 GB, and without direct card-to-card transfer data is relayed through system memory. These commands haven't been shown to work in 30 GB; watch it on the first load.
 
 ## Why this model
 Independent scores are good for an open model of this size, with 6.7B of 95B parameters active per token and a 1M context. These are launch-week results. Qwen4's Artificial Analysis figure on its page is from an older index version, so don't compare the two.

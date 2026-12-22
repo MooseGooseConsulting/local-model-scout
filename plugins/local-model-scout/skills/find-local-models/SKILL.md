@@ -17,7 +17,7 @@ The recipes live in a git repo, not in this skill's folder. If you're already in
 
 ## A search pass
 
-Do these in order. Open each file when you reach that step. Each step uses what the last one found, so finish one before starting the next.
+Do these in order. Open each file when you reach that step. Each step uses what the last one found, so finish one before starting the next. Inside a step, do independent work at the same time, like searching several models at once.
 
 1. [Look back](references/1-look-back.md): what is this machine, and what's been tried on it?
 2. [New models](references/2-new-models.md): what's come out?
@@ -26,6 +26,7 @@ Do these in order. Open each file when you reach that step. Each step uses what 
 5. [Engines](references/5-engines.md): what serves them on this hardware?
 6. [Check the sources](references/6-check-sources.md): is each piece what it claims to be today?
 7. [Write it down](references/7-write-it-down.md): the recipe, the machine page, the pull request.
+8. [Tune it](references/8-tune-it.md): get the most out of the whole machine. Needs access to it.
 
 ## Two things that go wrong
 
