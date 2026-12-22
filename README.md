@@ -4,10 +4,16 @@ New models come out every week. Whether one runs well on your hardware depends o
 
 Give it a machine. It looks at what's been tried there, finds newer models and the engines that serve them, and writes a recipe: which weights, which pieces from which repos, how to build it, how to serve it, what was run, and what broke.
 
-## Recipes
+## What to run, by machine
+As of 2026-12-21, for coding agents with two or more sessions of 256K tokens. Each page has the full side-by-side. Speeds are the authors' own unless it says otherwise.
 
-- [2x Intel Arc Pro B70](recipes/2x-arc-pro-b70/README.md)
-- [RTX 5090](recipes/rtx-5090/README.md)
+| Machine | Run | Weight quant | Drafter | Engine | KV quant | Full 256K sessions | Memory | Writes | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| [4x RTX PRO 6000](recipes/4x-rtx-pro-6000-blackwell/README.md) | DeepSeek V4.1 Flash, 763B | maker's 4/8-bit | DSpark | vLLM-Moet | 4-bit | 8 (room for 24) | 89.9 of 95.6 GiB per card, 253 GiB RAM | 859 tok/s | untested |
+| [RTX 5090](recipes/rtx-5090/README.md) | Muse Glimmer 1.5 30B | NVFP4 | DFlash-2 | Perence | FP8 | 2 | about 25 of 31.8 GiB | 203 tok/s | lead |
+| [RTX 3090](recipes/1x-rtx-3090/README.md) | Qwen4-35B-A3B | NVFP4 and int8 | MTP | HyperQwen | FP8, in system RAM | 2 | 23.0 of 24 GiB | 234 tok/s after 300K | untested |
+| [Strix Halo, 64 GB](recipes/strix-halo-64gb/README.md) | Swift Qwen4-35B-A3B | Q4_K_XL | MTP | Gufo | 16-bit | 2 | up to 58 of 64 GB as published | 34.5 tok/s each, four busy | untested |
+| [2x Arc Pro B70](recipes/2x-arc-pro-b70/README.md) | not settled | | | | | | | | Qwen4 works; others being tried |
 
 ## Use it
 
