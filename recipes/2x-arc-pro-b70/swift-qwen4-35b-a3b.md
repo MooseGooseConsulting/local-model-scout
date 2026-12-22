@@ -75,10 +75,14 @@ Same servers, same 8 tasks, two at a time on one card each. Harbor 0.28.0 with t
 | terminus-2 (above) | 8 of 8, 8 of 8 | 196K, 226K | about 70% | 153, 130 tok/s |
 | [pi](https://github.com/badlogic/pi-mono) | 8 of 8 | 149K | 97% | 138 tok/s |
 | mini-swe-agent | 8 of 8 | 130K | 98% | 147 tok/s |
+| OpenHands SDK, publisher's settings | 6 of 8 | 191K | 99% | 175 tok/s |
+| Qwen Code, publisher's settings | 6 of 7 | 200K | 94% | 110 tok/s |
 | pi, on stock Qwen4 | 7 of 8 | see the Qwen4 page | | |
 | mini-swe-agent, on stock Qwen4 | 8 of 8 | see the Qwen4 page | | |
 
-On Swift, both finished all eight in about 15 minutes, `cobol-modernization` with time to spare. On Qwen4, pi failed `sanitize-git-repo` (wrong answer, not the clock). One try each.
+On Swift, pi and mini-swe-agent both finished all eight in about 15 minutes, `cobol-modernization` with time to spare. On Qwen4, pi failed `sanitize-git-repo` (wrong answer, not the clock). One try each.
+
+OpenHands failed `regex-log` and `overfull-hbox`, both wrong answers. Qwen Code ran out of time on `overfull-hbox`; its `regex-log` isn't counted because we stopped the run. **Use pi or mini-swe-agent.** These two ran on the publisher's settings and pi and mini-swe-agent on the four-slot command, so the server settings differ too.
 
 The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents inside the task containers can reach it without giving them the machine's own network.
 
@@ -127,4 +131,5 @@ xe-serve's [copy](#commands) did better on tasks; this one writes about 40% fast
 - 2026-12-22: pi and mini-swe-agent, 8 of 8 each, no GPU faults.
 - 2026-12-22: B-Line pack, 7 of 8, no GPU faults.
 - 2026-12-22: DeepSWE 1.1, 7 of 8 against stock Qwen4's 6 of 7, contexts to 223K, no GPU faults.
+- 2026-12-22: OpenHands SDK 6 of 8 and Qwen Code 6 of 7, on the publisher's setup, no GPU faults.
 - 2026-12-22: ran the publisher's own setup, 8 of 8. Now the main command: same results, less memory, and published for this model on this card.
