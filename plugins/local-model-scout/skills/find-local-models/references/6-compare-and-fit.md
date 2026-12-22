@@ -18,6 +18,7 @@ Do this for each row. You need the model's `config.json` and the sizes of its fi
 3. **KV for one token:** layers x 2 x `num_key_value_heads` x `head_dim` x bytes per value.
    - Bytes per value: BF16 is 2, 8-bit is 1, 4-bit is about 0.56 with its scales.
    - Count only the layers that keep the whole context. Sliding-window layers stop at `sliding_window` tokens. Linear or recurrent layers keep a small fixed amount per session.
+   - Some sparse-attention models also store index keys, or skip rows on some layers. If the engine publishes KV size per token, use that and check yours against it.
    - Models with `kv_lora_rank` (DeepSeek style) store less: layers x (`kv_lora_rank` + `qk_rope_head_dim`) x bytes.
 4. **KV for one session:** that x context length, plus the fixed parts.
 5. **Everything else:** engine, compiled code, working space. Use what the author measured. If there's nothing, allow 2 to 4 GiB per card and say it's a guess.

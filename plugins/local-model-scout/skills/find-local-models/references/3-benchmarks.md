@@ -1,6 +1,6 @@
 # 3. Benchmarks
 
-First drop the models that are clearly too big for this machine. For each one left, find how good it is. One model per search.
+First drop the models that are clearly too big for this machine. Count card memory, system RAM and fast SSD together, since some engines run models far bigger than the card. For each one left, find how good it is. One model per search.
 
 Look for someone other than the maker who tested it: *independent benchmark results for <model>*. Then read the maker's model card.
 
