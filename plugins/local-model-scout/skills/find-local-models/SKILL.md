@@ -27,14 +27,15 @@ Do these in order. Open each file when you reach that step. Each step uses what 
 2. [New models](references/2-new-models.md): what's come out?
 3. [Benchmarks](references/3-benchmarks.md): how good are they?
 4. [Shortlist](references/4-shortlist.md): which are worth an engine search, and why?
-5. [The recipe](references/5-engines.md): who has published one for this model on this hardware?
+5. [The recipe](references/5-find-the-recipe.md): who already runs this model on this hardware? Clone their repo and read it.
 6. [Check the sources](references/6-check-sources.md): is each piece what it claims to be today?
 7. [Write it down](references/7-write-it-down.md): the recipe, the machine page, the pull request.
 8. [Run it](references/use-a-recipe.md), as published, if you can reach the machine.
 
-## Three things that go wrong
+## What goes wrong
 
 - **Tinkering.** If you're choosing flags, you've left the job. Go back to the published command.
+- **Skimming.** Reading search results, summaries or matching lines and calling it reading the repo.
 - **Packing steps together.** One search that asks for new models that fit in 64 GB with good benchmarks and an engine finds none of them well. Search for one thing at a time.
 - **Working from memory.** Models, forks and patches change weekly. If you didn't read it today, look it up.
 
