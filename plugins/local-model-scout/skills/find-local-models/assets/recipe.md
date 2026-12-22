@@ -48,11 +48,12 @@
 | Hardware and power limit | | |
 | Test, version and score | | |
 | Reading input, at the lengths this job uses | | |
+| Next turn in a long conversation | | |
 | Writing, one user | | |
 | Writing, as many users as this job has | | |
 | Peak memory | | |
 
-<What the test covered, what failed and why.>
+<What the test covered, what failed and why. Any setting the startup log shows was ignored or switched off. The exact test command, and where the raw output is kept.>
 
 ## Problems and fixes
 

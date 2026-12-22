@@ -2,7 +2,7 @@
 
 Everything later is judged against this, so get it from this machine and this person. Don't carry it over from another machine's page.
 
-**What's already known.** Recipes live in a git repo, one folder per kind of machine. Use the checkout you're in if it has a `recipes/` folder. Otherwise ask where theirs is, or start one from [../assets/machine.md](../assets/machine.md). Read the machine's page, every recipe in its folder, failed ones included, and any open pull requests.
+**What's already known.** Recipes live in a git repo, one folder per kind of machine. Use the checkout you're in if it has a `recipes/` folder. Otherwise ask where theirs is, or start one from [../assets/machine.md](../assets/machine.md). Read the machine's page, every recipe in its folder, failed ones included, and any open pull requests. A recorded failure can be a mistake, so before one rules out a strong option, find out what it was judged on.
 
 **The machine.** Look at it yourself if you can reach it. Ask if you can't. If nobody answers, use the maker's published specs and mark them as assumptions.
 - each accelerator, and how much of its memory is really usable
@@ -22,6 +22,6 @@ If nobody can answer, choose the plainest reading of the request and mark it as 
 
 **What it runs now.** Its exact setup and measured results. This is what a new one has to beat.
 
-**The test.** Find a public test people already use for this kind of job, and plan to run it as it ships. It should do real tasks, with inputs about as long as the real ones, and give you quality and speed together. Prompts you made up, answers cut short and sweeps over settings produce numbers that don't tell you how it does the job.
+**The test.** Find a public test people already use for this kind of job, and plan to run it as it ships. It should do real tasks, with inputs about as long as the real ones, and give you quality and speed together. Prompts you made up, answers cut short and sweeps over settings produce numbers that don't tell you how it does the job. If the point is reading long inputs, run it once with the input left out as well: a score that doesn't drop isn't measuring that. If no public test covers part of the job, say that part is untested.
 
 **You leave with** must-haves that a setup passes or fails, what decides between the ones that pass, and the test. Someone else should be able to apply them and reach the same answer.
