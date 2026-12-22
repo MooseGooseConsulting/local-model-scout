@@ -1,7 +1,7 @@
 # Swift Qwen4-35B-A3B on 2x Arc Pro B70
 
 **Status:** works
-**In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit on xe-serve v0.18.0, one server on each card, 8 of 8 terminal tasks on both of two runs, 130 to 153 tok/s per agent.
+**In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit on xe-serve v0.18.0, one server on each card, 8 of 8 terminal tasks on every run so far, with three different coding agents; 130 to 153 tok/s per agent.
 
 "Ran here" means measured on this machine on 2026-12-22. Everything about the engine, the flags and the other files is the same as the [Qwen4 recipe](qwen4-35b-a3b.md); only the checkpoint differs.
 
@@ -38,7 +38,7 @@ Ran here 2026-12-22, a server on each card.
 | The next turn of a conversation over 200K | 0.1 s | 0.1 s |
 | Memory | card fills completely | card fills completely |
 
-The whole difference in score is one task, `cobol-modernization`. Swift passes it just as the time limit runs out, twice. Qwen4 isn't done by then, twice. Swift also writes about 13% to 15% less for the same work. Speed is the same within the spread of two runs.
+With terminus-2 the whole difference in score is one task, `cobol-modernization`: Swift passes it just as the time limit runs out, and Qwen4 isn't done by then. With the two agents below, Qwen4 passes it easily, so **the gap depends on the agent**. Swift does write about 13% to 15% less for the same work. Speed is the same within the spread of two runs.
 
 ## Other coding agents
 Same servers, same 8 tasks, two at a time on one card each. Harbor 0.28.0 with the agent installed inside the task container; these agents send no sampling settings, and replies were limited to 65,536 tokens.
@@ -48,8 +48,10 @@ Same servers, same 8 tasks, two at a time on one card each. Harbor 0.28.0 with t
 | terminus-2 (above) | 8 of 8, 8 of 8 | 196K, 226K | about 70% | 153, 130 tok/s |
 | [pi](https://github.com/badlogic/pi-mono) | 8 of 8 | 149K | 97% | 138 tok/s |
 | mini-swe-agent | 8 of 8 | 130K | 98% | 147 tok/s |
+| pi, on stock Qwen4 | 7 of 8 | see the Qwen4 page | | |
+| mini-swe-agent, on stock Qwen4 | 8 of 8 | see the Qwen4 page | | |
 
-Both finished all eight in about 15 minutes, including `cobol-modernization` with time to spare.
+On Swift, both finished all eight in about 15 minutes, `cobol-modernization` with time to spare. On Qwen4, pi failed `sanitize-git-repo` (wrong answer, not the clock). One try each.
 
 The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents inside the task containers can reach it without giving them the machine's own network.
 

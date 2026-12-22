@@ -1,7 +1,7 @@
 # 2x Intel Arc Pro B70
 
 ## What to run
-**Run [Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md), one server on each card.** It's the [Qwen4 setup](qwen4-35b-a3b.md) with a fine-tuned checkpoint: 8 of 8 terminal tasks on two runs against 7 of 8 on two, by one task. [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md) also works for two agents with inputs of about 254K tokens, and it passed 6 of 8 terminal tasks. But it reads a new prompt that long in about 6 minutes, where Qwen4 reads 246K tokens in about 51 seconds. Later turns in the same conversation start in 1 second. Try Glimmer when its better published scores matter more than the wait.
+**Run [Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md), one server on each card.** It's the [Qwen4 setup](qwen4-35b-a3b.md) with a fine-tuned checkpoint: across three coding agents it has passed 32 of 32 terminal tasks against Qwen4's 29 of 32. That's a small lead on eight short tasks, and either one is a good choice. [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md) also works for two agents with inputs of about 254K tokens, and it passed 6 of 8 terminal tasks. But it reads a new prompt that long in about 6 minutes, where Qwen4 reads 246K tokens in about 51 seconds. Later turns in the same conversation start in 1 second. Try Glimmer when its better published scores matter more than the wait.
 
 | Option | Checkpoint and format | Engine | Memory used | Two 256K sessions at once | Terminal-Bench 2.0, same 8 tasks | Reading a long new prompt | Writing, per agent | Where the numbers came from |
 |---|---|---|---|---|---|---|---|---|

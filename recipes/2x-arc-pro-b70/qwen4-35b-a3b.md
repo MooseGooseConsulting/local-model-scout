@@ -65,6 +65,8 @@ Ran here 2026-12-22, a server on each card.
 - **Two or more full-length sessions on one card:** not tested. Worked out, the pool holds about four. Sessions that aren't active are saved in 4 GiB of system memory per server, which holds about one full one.
 - **Answers right with full windows:** not graded. The long questions we have score the same without the input.
 
+**With other coding agents,** same servers and tasks: mini-swe-agent passed 8 of 8 and pi 7 of 8 (2026-12-22, one try each). The COBOL task that terminus-2 runs out of time on passed with both.
+
 ## Harness
 Terminal-Bench 2.0 through Harbor 0.28.0, 8 tasks, 4 at a time.
 
