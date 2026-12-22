@@ -32,6 +32,7 @@ llama.cpp (SYCL or Vulkan), vLLM for Intel GPUs, OpenVINO, Intel llm-scaler.
 
 Newest first. Models with a recipe are linked.
 
+- 2026-12-22 **[Nanbeige4.3-33B](https://huggingface.co/Nanbeige/Nanbeige4.3-33B-INT4)** (B-Line has a preset): passed over, doesn't meet the need. The engine says one 256K session needs 26.8 GiB of KV memory at 8-bit, and one card has 13.9 GiB free; split over both cards it still can't hold two. One card tops out at 120,832 tokens. Good scores by the maker.
 - 2026-12-21 **[NemoChonk Nano 95B A7B](nemochonk-nano-95b-a7b.md)** (Mistral): tried on xe-serve and on B-Line. On xe-serve it passed 2 of 2 terminal tasks and one 253K-token prompt. Recipe written, on B-Line for two sessions; its commands are untested.
 - 2026-12-22 **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md)** (Meta): works, one server on each card. The 2026-12-21 entry said it lost facts in long prompts. That was a mistake in the check: every real question was answered correctly, and what it "missed" was a planted instruction it refused as a prompt injection.
 - 2026-12-21 **[Nemotron-Labs-Cascade-3-30B-A3B](cascade-3-30b-a3b.md):** new, should fit with room to spare (33.6 GB of weights). Untested. Only the maker's scores for the full model, about level with Qwen4 or below.
