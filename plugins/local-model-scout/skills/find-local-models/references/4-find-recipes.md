@@ -1,0 +1,17 @@
+# 4. Find recipes
+
+For each model, find who already runs it on this hardware. Expect several answers: engines, forks, converted weights, someone's notes.
+
+**Search** by model and hardware together: *a repository for serving <model> on <hardware>*. Also try the chip's code name, its close relatives, the memory size, and the pages and branches where the weights are published. Follow links, since one repo often points to a better one.
+
+**Clone the promising ones and read them.** Start with the README, then the launch scripts, configs, setup notes and open issues. Read engines built for this hardware before general ones, because they're usually faster and easier to overlook. Three read properly beat ten skimmed.
+
+**From each, take:**
+- the exact command, and a link to where it's written
+- everything the recipe template asks for: [../assets/recipe.md](../assets/recipe.md)
+- how it does on each need from step 1
+- what goes wrong for other people
+
+If nobody has done it, check whether a general engine supports this model on this hardware. If not, record "none found" with today's date and try the next model.
+
+**You leave with** repos you've read. If you haven't opened one, it isn't an option yet.

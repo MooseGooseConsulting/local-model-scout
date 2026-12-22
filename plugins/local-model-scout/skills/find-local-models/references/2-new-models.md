@@ -1,14 +1,12 @@
 # 2. New models
 
-Find open-weight models released since the "searched through" date. With no date, find the best current ones whenever they came out.
+Find open models of the kind this job needs, released since the machine page's "searched through" date. With no date, find the current leaders and whatever has come out since the oldest of them.
 
-Search for releases only. Leave out hardware, memory and engines. Those come later, and adding them now hides models you should see.
+Search for releases only. Leave out hardware, memory and engines, because they hide models you should see.
 
-- **With Exa:** describe the page you want. Query: *roundup of new open-weight LLM releases this week, with dates, sizes and licenses*. Objective: rank dated posts and model cards from the period first, skip undated leaderboard pages, and pull name, maker, date, size and license.
-- **Without Exa:** use whatever web search you have, with the same words and a date filter.
+- Look for a tracker or roundup with dates, then check it against where the models are published.
+- If your search tool takes a description, describe the page you want: *dated roundup of open <kind of model> releases this month, with sizes and licenses*.
 
-Search more than once if the period is long. Look for a tracker that lists releases by date, then check it against Hugging Face.
+Stop when two searches in a row turn up nothing new.
 
-**Write down** each model: name, maker, release date, total and active size, license, link.
-
-**Done when** two searches in a row turn up nothing new.
+**You leave with** a list: name, maker, release date, size, license, link.
