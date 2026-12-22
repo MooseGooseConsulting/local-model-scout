@@ -1,0 +1,49 @@
+# Swift Qwen4-35B-A3B on 2x Arc Pro B70
+
+**Status:** works
+**In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit on xe-serve v0.18.0, one server on each card, 8 of 8 terminal tasks, 153 tok/s per agent.
+
+"Ran here" means measured on this machine on 2026-12-22. Everything about the engine, the flags and the other files is the same as the [Qwen4 recipe](qwen4-35b-a3b.md); only the checkpoint differs.
+
+## What it is
+| | Value | From |
+|---|---|---|
+| Checkpoint | `SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw`, `c7150aa81672e161e6a2af3f5652d74a8b8b7b7e`. About 19 GiB without its copy of the lookup table | ran here |
+| Original model | [`ukisai/Swift-Qwen4-35B-A3B`](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B), Apache-2.0 | model card |
+| Lookup table | `SergiioB/Qwen4-35B-A3B-PLE` `7bccf985`, `ngram_int8_row128.bin`. The checkpoint's own table is byte-for-byte the one Qwen4 ships | file hashes |
+| Drafter | `RadixArk/Qwen4-35B-A3B-Dflash2` `162f0a55`, made for the base model | ran here |
+| Engine | `ghcr.io/sergiiob/xe-serve:v0.18.0`, `sha256:472c2b59bafd36fada6afb4c3f674bb00265adc7031ccd06875957eba393d7a0` | ran here |
+
+## Commands
+Download, skipping the 19 GB table you already have from the Qwen4 recipe:
+
+```bash
+hf download SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw --revision c7150aa81672e161e6a2af3f5652d74a8b8b7b7e \
+  --exclude ngram_embedding.safetensors --local-dir "$MODELS/swift-qwen4-exl3-4.17"
+```
+
+Then run the [Qwen4 recipe](qwen4-35b-a3b.md)'s two servers with `$MODELS/swift-qwen4-exl3-4.17:/model:ro` in place of the Qwen4 folder.
+
+The publisher's own [`serve-b70.sh`](https://huggingface.co/SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw/blob/c7150aa81672e161e6a2af3f5652d74a8b8b7b7e/serve-b70.sh) wasn't run: it turns off reuse of earlier input (`--no-prefix-cache`), which makes every agent turn read the whole conversation again.
+
+## Results
+Ran here 2026-12-22, a server on each card.
+
+| | Swift | Qwen4, same setup |
+|---|---|---|
+| Terminal-Bench 2.0, 8 tasks, two at a time per card | 8 of 8 | 7 of 8 |
+| Writing, per request on those tasks | 153 tok/s | 131 tok/s |
+| Tokens written for the 8 tasks | 196K | 230K |
+| A new long prompt | 190K in 38 s, 246K in 52 s | 189K in 38 s, 246K in 51 s |
+| The next turn of a conversation that long | 0.1 s | 0.1 s |
+| Memory | card fills completely | card fills completely |
+
+One try each, on eight tasks: not enough to say Swift is better. Its COBOL pass came as the task's time limit ran out.
+
+## What's missing
+- A second run (under way).
+- Answers right with full windows: not graded.
+- The B-Line engine's copy of Swift, and the publisher's own drafter.
+
+## History
+- 2026-12-22: first run. 8 of 8 tasks, no GPU faults.
