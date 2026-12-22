@@ -40,6 +40,8 @@ Open each file when you get there. Go in order, because each step uses what the 
 
 **Read it yourself.** A search result tells you a repo exists. The settings are usually in its launch scripts and config.
 
+**Judge the whole setup.** Some jobs need several models in a row. Compare complete setups, since the best parts don't always make the best whole.
+
 **Name exact things.** A checkpoint is a repo and a revision. An engine is a repo and a commit or image. "The 4-bit one" can't be run.
 
 **Label every number:**

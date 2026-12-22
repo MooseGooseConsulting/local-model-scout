@@ -10,7 +10,7 @@ For each model, find who already runs it on this hardware. Expect several answer
 - the exact command, and a link to where it's written
 - everything the recipe template asks for: [../assets/recipe.md](../assets/recipe.md)
 - how it does on each need from step 1
-- what goes wrong for other people
+- what goes wrong for other people. Look in the issues, and at projects on this hardware that gave up
 
 If nobody has done it, check whether a general engine supports this model on this hardware. If not, record "none found" with today's date and try the next model.
 

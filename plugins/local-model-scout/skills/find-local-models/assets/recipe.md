@@ -3,7 +3,7 @@
 **Status:** lead | not run yet | works | works, falls short | failed
 **In one line:** <checkpoint> on <engine>, <who it can serve>, <memory>, <speed>
 
-<Give every value a label or a link. "Not published" is an answer. Delete rows this kind of model doesn't have.>
+<Give every value a label or a link. "Not published" is an answer. The rows suit a language model. Delete what doesn't apply and add what this job needs. If the setup uses several models, repeat the first table for each, and say how they connect.>
 
 ## What it is
 | | Value | From |

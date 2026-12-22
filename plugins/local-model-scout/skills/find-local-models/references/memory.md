@@ -1,6 +1,6 @@
 # Working out memory
 
-Read this when neither the engine nor the author gives you a total. It's for language models. For other kinds, use the size of the weights plus the largest working memory anyone has reported.
+Read this when neither the engine nor the author gives you a total. It suits any model that writes its output one token at a time, including many speech and vision ones, because their memory grows with the length of the input. For the rest, use the size of the weights plus the largest working memory anyone has reported at your input size.
 
 You need the model's config file and the sizes of its weight files.
 

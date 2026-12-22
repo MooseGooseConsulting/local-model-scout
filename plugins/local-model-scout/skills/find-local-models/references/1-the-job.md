@@ -4,7 +4,7 @@ Everything later is judged against this, so get it from this machine and this pe
 
 **What's already known.** Recipes live in a git repo, one folder per kind of machine. Use the checkout you're in if it has a `recipes/` folder. Otherwise ask where theirs is, or start one from [../assets/machine.md](../assets/machine.md). Read the machine's page, every recipe in its folder, failed ones included, and any open pull requests.
 
-**The machine.** Look at it yourself if you can reach it. Ask if you can't.
+**The machine.** Look at it yourself if you can reach it. Ask if you can't. If nobody answers, use the maker's published specs and mark them as assumptions.
 - each accelerator, and how much of its memory is really usable
 - how fast the cards connect to the system and to each other
 - system memory, free disk and how fast it is, processor
