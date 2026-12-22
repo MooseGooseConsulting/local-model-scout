@@ -11,4 +11,4 @@ For each one that moved:
 
 Nothing moved? Update the date you checked and leave everything else alone.
 
-Then finish with step 7, [Write it down](7-write-it-down.md).
+Then finish with step 8, [Write it down](8-write-it-down.md).

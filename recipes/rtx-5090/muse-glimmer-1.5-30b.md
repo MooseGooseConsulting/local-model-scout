@@ -30,7 +30,7 @@
 | | Value | Flag | From |
 |---|---|---|---|
 | Context per session | 1,048,576 | `--max-model-len 1048576` | serve |
-| Sessions at once | 4. Four full 256K sessions come to 1.05M tokens, which should fit in the KV space (calculated). The author tested two | `--max-num-seqs 4` | serve, `docs/experiments.md` |
+| Sessions at once | 4. Four full 256K sessions need about 4.1 GiB, which fits (calculated). The author tested two | `--max-num-seqs 4` | serve, `docs/experiments.md` |
 | KV quant | NVFP4 on the global layers, BF16 on the sliding-window layers and the drafter | `--kv-cache-dtype nvfp4 --kv-cache-dtype-skip-layers sliding_window` | serve |
 | KV space | 8.08 GiB, 1,876,428 tokens | `--gpu-memory-utilization 0.95` | `docs/experiments.md` |
 | Saved sessions | Prefix cache on, in VRAM only | engine default | README |
@@ -121,7 +121,7 @@ Nothing run here. Seen elsewhere:
 
 ## Why this one
 - Artificial Analysis index v5.1, read 2026-12-19: 31, against 24 for Qwen4-35B-A3B. [Source](https://isdept.ai/insights/open-weight-models/)
-- **Perence** and **Basalt** are engines built for this generation of card. Perence claims faster speeds. Neither has been read properly, so this choice isn't settled.
+- **This is now the fallback.** Perence reads long prompts more than twice as fast and is the one to try first. See the [side-by-side](README.md).
 - **vLLM's own recipe** is unpatched and easier to maintain, but publishes no long-context results for this card.
 
 ## History

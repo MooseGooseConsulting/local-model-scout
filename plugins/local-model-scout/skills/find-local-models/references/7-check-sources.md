@@ -1,4 +1,4 @@
-# 6. Check the sources
+# 7. Check the sources
 
 Recipes on the web go stale in days. Go to each piece itself, not the page that mentions it.
 

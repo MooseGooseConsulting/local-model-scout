@@ -28,9 +28,10 @@ Do these in order. Open each file when you reach that step. Each step uses what 
 3. [Benchmarks](references/3-benchmarks.md): how good are they?
 4. [Shortlist](references/4-shortlist.md): which are worth an engine search, and why?
 5. [The recipe](references/5-find-the-recipe.md): who already runs this model on this hardware? Clone their repo and read it.
-6. [Check the sources](references/6-check-sources.md): is each piece what it claims to be today?
-7. [Write it down](references/7-write-it-down.md): the recipe, the machine page, the pull request.
-8. [Run it](references/use-a-recipe.md), as published, if you can reach the machine.
+6. [Compare and fit](references/6-compare-and-fit.md): checkpoint, quant, KV and memory for each option, side by side. How many sessions really fit? Then choose.
+7. [Check the sources](references/7-check-sources.md): is each piece what it claims to be today?
+8. [Write it down](references/8-write-it-down.md): the comparison, the recipe, the pull request.
+9. [Run it](references/use-a-recipe.md), as published, if you can reach the machine.
 
 ## What goes wrong
 
