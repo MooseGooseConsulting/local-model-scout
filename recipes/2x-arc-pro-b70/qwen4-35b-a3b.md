@@ -63,9 +63,10 @@ Ran here 2026-12-22, a server on each card.
 - **The next turn of a conversation that long:** 0.1 s. A new question on the same input, sent as a new request: about 1 s.
 - **Memory:** the card fills completely (30.3 GiB). The engine's KV pool is 9.23 GiB. System memory never dropped below 13 GiB free.
 - **Two or more full-length sessions on one card:** not tested. Worked out, the pool holds about four. Sessions that aren't active are saved in 4 GiB of system memory per server, which holds about one full one.
-- **Answers right with full windows:** not graded. The long questions we have score the same without the input.
 
 **With other coding agents,** same servers and tasks: mini-swe-agent passed 8 of 8 and pi 7 of 8 (2026-12-22, one try each). The COBOL task that terminus-2 runs out of time on passed with both.
+
+**Long tasks:** DeepSWE 1.1, 6 of 7 with inputs to 223K tokens (2026-12-22). See the side-by-side on [Swift's page](swift-qwen4-35b-a3b.md#long-tasks-deepswe-11).
 
 ## Harness
 Terminal-Bench 2.0 through Harbor 0.28.0, 8 tasks, 4 at a time.
