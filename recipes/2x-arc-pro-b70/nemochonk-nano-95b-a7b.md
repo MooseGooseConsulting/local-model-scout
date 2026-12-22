@@ -1,9 +1,42 @@
 # NemoChonk (Mistral 5 Nano) 95B-A7B on 2x Arc Pro B70
 
-**Status:** works, falls short. It passed every test task, but answers one request at a time, and this machine needs two.
+**Status:** works. On B-Line v1.4.4 it serves several agents at once at 256K each. Long tasks are being tested.
 **Date:** 2026-12-22
 
 **License:** Mistral 5 Ecosystem Open-Weight License, not plain MIT. If you or an affiliate run a Model-as-a-Service business, or have over US$1 billion in revenue over 12 months, you need a separate commercial license before any use. Temporary internal testing and evaluation are exempt. https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+
+## On B-Line v1.4.4: several agents at once
+Use this one. [B-Line's](https://github.com/nxtlvlyt/b-line) command for two B70s, from its [Nano guide](https://github.com/nxtlvlyt/b-line/blob/v1.4.4/docs/nemo-gpu-preview.md):
+
+```bash
+export ONEAPI_DEVICE_SELECTOR="level_zero:0,1"
+build/bline-server --model ~/models/nemo-mxfp4-q8 --host 127.0.0.1 --port 8000 \
+  --tp 2 --kv int4 --context 131072 --slots 4 \
+  --drafter 1 --drafter-model ~/models/nemochonk-dblaze2-v2 \
+  --lookup 0 --graphs 1 --warmup 1
+```
+
+**We changed:** `--context 262144`, `--prefix-cache 1` and `XEN_P2P_MODE=host`. Those come from an owner of two B70s with no direct link between the cards, who [reports it running well](https://github.com/nxtlvlyt/b-line/issues/72).
+
+- **Weights:** `nxtlvltech/NemoChonk-Nano-95B-A7B-B-Line-MXFP4-Q8`, 51.3 GiB. **Drafter:** `nxtlvltech/NemoChonk-Nano-95B-A7B-B-Line-DBlaze-V2`, the `hf-dflash2-v2-step4000` folder.
+- **Build:** no published image had Nano support when this was built. `docker/Dockerfile` with `-DXENITHIUM_NEMOCHONK=ON`, OpenSSL headers added, and compute-runtime 26.44, which the guide asks for. In that image the program is `build/xenithium-server`; `bline-server` is only an alias.
+
+Ran here 2026-12-22, both cards, traffic between them through system memory, no GPU faults:
+
+| | Here | Author, two B70s |
+|---|---|---|
+| Terminal-Bench 2.0, two at a time | 6 of 7 | not published |
+| Writing, two agents busy | 113 tok/s each | 147 tok/s each |
+| Reading one new 220K prompt | 84 s to the first word | 52 s at 256K |
+| Reading two new 212K to 232K prompts at once | 162 to 183 s | not published |
+| Next turn of a conversation over 200K | 0.8 to 2.5 s | not published |
+| Memory per card | 30.7 GiB, nearly full | 27.4 to 27.9 GiB |
+
+`overfull-hbox` failed. `cobol-modernization` isn't counted: its terminal session never started.
+
+**System memory is the tight spot.** The server grew to 20.6 GiB on long prompts and left 4.3 GiB free of 30. Use `--prefix-cache-gib 4` (the default is 8).
+
+## On xe-serve: one request at a time
 
 ## Checkpoint
 `mistralai/NemoChonk-Nano-95B-A7B-Preview`, Mistral's own 4-bit weights, revision `8b1fcd46eae2`. 59 GB. Newest seen 2026-12-21: `001e8a39c5`.
@@ -64,3 +97,4 @@ API results are for Mistral's hosted model, not this packed copy.
 - 2026-12-21: first written. Upstream pieces read today; nothing run.
 - 2026-12-22: replaced our own B-Line command with xe-serve's published one.
 - 2026-12-22: tried two requests at once on `faaa045`, built locally with `BUILD_KERNELS=local`. Failed on the first shared step, with and without MTP.
+- 2026-12-22: B-Line v1.4.4, released the same day. Two agents at once works: 6 of 7.

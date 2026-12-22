@@ -7,6 +7,7 @@
 |---|---|---|---|---|---|---|---|---|
 | Qwen4-35B-A3B | EXL3 4.17-bit | xe-serve v0.18.0, one server per card | 30.3 GiB per card (pool fills it) | about 4 per card, worked out; not tested | 7 of 8, 2 at a time per card | 246K in about 51 s; next turn 0.1 s | 131 tok/s, 2 busy per card | ran here 2026-12-22 |
 | Swift Qwen4-35B-A3B | EXL3 4.17-bit | xe-serve v0.18.0, one server per card | 30.3 GiB per card (pool fills it) | about 4 per card, worked out; not tested | 8 of 8 twice, 2 at a time per card | 246K in about 52 s; next turn 0.1 s | 130 to 153 tok/s, 2 busy per card | ran here 2026-12-22 |
+| NemoChonk Nano 95B | MXFP4 and Q8 | B-Line v1.4.4, one server on both cards | 30.7 GiB per card | 4 slots of 256K; two over 200K ran at once | 6 of 7, 2 at a time | 220K in 84 s alone, about 170 s with two at once | 113 tok/s, 2 busy | ran here 2026-12-22 |
 | Muse Glimmer 1.5 30B | Meta INT4 | xe-serve v0.18.0, one server per card | 19.5 GiB per card | yes, both answered correctly | 6 of 8, 2 at a time | 254K in 370 to 376 s | 45 and 54 tok/s, 2 busy | ran here 2026-12-22 |
 
 Eight tasks are too few to rank the two on quality, and nothing here has graded coding work with long inputs.
@@ -34,7 +35,7 @@ Newest first. Models with a recipe are linked.
 
 - 2026-12-22 **[d3 27B](d3-27b-decision.md)** (decision model, not for coding): works on one card, 91.6% against Kev 27B's 88.7% on DecideBench v2.
 - 2026-12-22 **[Nanbeige4.3-33B](https://huggingface.co/Nanbeige/Nanbeige4.3-33B-INT4)** (B-Line has a preset): passed over, doesn't meet the need. The engine says one 256K session needs 26.8 GiB of KV memory at 8-bit, and one card has 13.9 GiB free; split over both cards it still can't hold two. One card tops out at 120,832 tokens. Good scores by the maker.
-- 2026-12-21 **[NemoChonk Nano 95B A7B](nemochonk-nano-95b-a7b.md)** (Mistral): tried on xe-serve and on B-Line. On xe-serve it passed 2 of 2 terminal tasks and one 253K-token prompt. Recipe written, on B-Line for two sessions; its commands are untested.
+- 2026-12-22 **[NemoChonk Nano 95B A7B](nemochonk-nano-95b-a7b.md)** (Mistral): works with several agents at once on B-Line v1.4.4, 6 of 7 terminal tasks. On xe-serve it passed 8 of 8, one request at a time.
 - 2026-12-22 **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md)** (Meta): works, one server on each card. The 2026-12-21 entry said it lost facts in long prompts. That was a mistake in the check: every real question was answered correctly, and what it "missed" was a planted instruction it refused as a prompt injection.
 - 2026-12-21 **[Nemotron-Labs-Cascade-3-30B-A3B](cascade-3-30b-a3b.md):** new, should fit with room to spare (33.6 GB of weights). Untested. Only the maker's scores for the full model, about level with Qwen4 or below.
 - 2026-12-21 **Matilda Quokka 1 40B:** passed over for now. Maker's scores only, a dense 40B (slower per token), and a new architecture needing patched engines.
