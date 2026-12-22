@@ -44,6 +44,7 @@ Terminal-Bench 2.0 through Harbor 0.28.0, 8 tasks, one at a time: **8 of 8** in 
 - **2026-12-21** (from the machine page): on xe-serve, 2 of 2 terminal tasks and one 253K-token prompt passed. Also tried on B-Line. Versions and commands weren't recorded.
 
 ## Problems and fixes
+- **Two requests at once fail on the newer, unreleased engine.** xe-serve `main` at `faaa045` lets Nano take several requests split across two cards. With `XE_NC_KV_POOL_TOKENS=524288` and `--max-concurrent 2 --tp 2 --max-seq 262144` it starts, then the first shared step fails with `NemoChonk: shared step is out of step with its sequence`, and every request after it gets `EP peer rank aborted` until the server is restarted. Same with `--mtp-k 0`. No GPU faults (2026-12-22).
 
 ## Why this model
 Independent scores are good for an open model of this size, with 6.7B of 95B parameters active per token and a 1M context. These are launch-week results. Qwen4's Artificial Analysis figure on its page is from an older index version, so don't compare the two.
@@ -62,3 +63,4 @@ API results are for Mistral's hosted model, not this packed copy.
 ## History
 - 2026-12-21: first written. Upstream pieces read today; nothing run.
 - 2026-12-22: replaced our own B-Line command with xe-serve's published one.
+- 2026-12-22: tried two requests at once on `faaa045`, built locally with `BUILD_KERNELS=local`. Failed on the first shared step, with and without MTP.
