@@ -1,12 +1,12 @@
 # NemoChonk (Mistral 5 Nano) 95B-A7B on 2x Arc Pro B70
 
-**Status:** works. On B-Line v1.4.4 it serves several agents at once at 256K each. Long tasks are being tested.
+**Status:** works. On B-Line v1.4.4 it serves several agents at once, but with four long coding tasks running it slowed to about 19 tok/s each and solved fewer than [Swift](swift-qwen4-35b-a3b.md). Use Swift on this machine.
 **Date:** 2026-12-22
 
 **License:** Mistral 5 Ecosystem Open-Weight License, not plain MIT. If you or an affiliate run a Model-as-a-Service business, or have over US$1 billion in revenue over 12 months, you need a separate commercial license before any use. Temporary internal testing and evaluation are exempt. https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
 
 ## On B-Line v1.4.4: several agents at once
-Use this one. [B-Line's](https://github.com/nxtlvlyt/b-line) command for two B70s, from its [Nano guide](https://github.com/nxtlvlyt/b-line/blob/v1.4.4/docs/nemo-gpu-preview.md):
+The better way to run Nano here. [B-Line's](https://github.com/nxtlvlyt/b-line) command for two B70s, from its [Nano guide](https://github.com/nxtlvlyt/b-line/blob/v1.4.4/docs/nemo-gpu-preview.md):
 
 ```bash
 export ONEAPI_DEVICE_SELECTOR="level_zero:0,1"
@@ -35,6 +35,25 @@ Ran here 2026-12-22, both cards, traffic between them through system memory, no 
 `overfull-hbox` failed. `cobol-modernization` isn't counted: its terminal session never started.
 
 **System memory is the tight spot.** The server grew to 20.6 GiB on long prompts and left 4.3 GiB free of 30. Use `--prefix-cache-gib 4` (the default is 8).
+
+### Long tasks: DeepSWE 1.1, four at a time
+The same eight tasks, agent and four-at-once load as on [Swift's page](swift-qwen4-35b-a3b.md#long-tasks-deepswe-11), with `--prefix-cache-gib 4` and the server held to 24 GB of system memory. Ran here 2026-12-22, no GPU faults. We stopped it after 2 hours 7 minutes.
+
+| Task | Nano | Agent time, Nano | Agent time, Swift |
+|---|---|---|---|
+| `abs-stepped-slices` | passed | 34 min | 13 min (failed) |
+| `mnamer-daemon-watch-lifecycle` | passed | 53 min | 11 min |
+| `kombu-virtual-queue-dead-lettering` | failed, 73 of 76 new tests | 46 min | 21 min |
+| `helm-unified-manifest-stream` | failed, hit the 90-minute limit | 90 min | 16 min, run alone |
+| `opa`, `oxvg`, `query-persist`, `sqlite-utils` | cut off by our stop, not counted | | |
+
+**2 of 4 finished, and about three times Swift's agent time** on the three tasks that ran to the end on both.
+
+- **Writing:** 19 tok/s per request, against 113 with two short tasks running.
+- **Input reused from the cache:** 86%, against 98% for Swift. We halved the cache to fit system memory, which may be part of this.
+- **Largest input in a finished task:** 107K to 184K tokens.
+
+`helm` ran out of time, so it says more about speed here than about the model. A machine with a direct link between the cards, or more system memory, could do much better.
 
 ## On xe-serve: one request at a time
 
@@ -88,7 +107,6 @@ Independent scores are good for an open model of this size, with 6.7B of 95B par
 API results are for Mistral's hosted model, not this packed copy.
 
 ## Other routes
-- **B-Line v1.4.2** (`nxtlvlyt/b-line`, `docs/nemo-gpu-preview.md`): its published two-card command is four sessions of 128K at 117 tok/s. Use it if you need several requests at once. It doesn't publish one for two sessions of 256K.
 - **`wiesion/NemoChonkXe2`** (`dcbb3461e6`): asks for at least 64 GB of system memory, and wants AVX-512 for experts that don't fit in card memory. This machine has neither.
 - **`NoobBandi/CrocInfer`:** one request at a time.
 - **vLLM XPU** (`mdavidson83/Mistral-5-Nano-Intel-XPU-vLLM`): tested on four B60s, not two cards.
@@ -98,3 +116,4 @@ API results are for Mistral's hosted model, not this packed copy.
 - 2026-12-22: replaced our own B-Line command with xe-serve's published one.
 - 2026-12-22: tried two requests at once on `faaa045`, built locally with `BUILD_KERNELS=local`. Failed on the first shared step, with and without MTP.
 - 2026-12-22: B-Line v1.4.4, released the same day. Two agents at once works: 6 of 7.
+- 2026-12-22: DeepSWE 1.1 on B-Line v1.4.4, four at once. 2 of 4 finished tasks passed, four cut off, 19 tok/s per request.

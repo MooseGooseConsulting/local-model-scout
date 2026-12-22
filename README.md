@@ -5,7 +5,7 @@ New models come out every week. Whether one runs well on your hardware depends o
 Give it a machine. It looks at what's been tried there, finds newer models and the engines that serve them, and writes a recipe: which weights, which pieces from which repos, how to build it, how to serve it, what was run, and what broke.
 
 ## What to try first, by machine
-As of 2026-12-21, for coding agents with two or more sessions of 256K tokens. Each page has the full side-by-side. Speeds are the authors' own unless it says otherwise.
+As of 2026-12-22, for coding agents with two or more sessions of 256K tokens. Each page has the full side-by-side. Speeds are the authors' own unless it says otherwise.
 
 | Machine | Run | Weight quant | Drafter | Engine | KV quant | Full 256K sessions | Memory | Writes | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ As of 2026-12-21, for coding agents with two or more sessions of 256K tokens. Ea
 | [RTX 3090](recipes/1x-rtx-3090/README.md) | Qwen4-35B-A3B | NVFP4 and int8 | MTP | HyperQwen | FP8, in system RAM | 2 | 23.0 of 24 GiB | 234 tok/s after 300K | untested |
 | [Strix Halo, 64 GB](recipes/strix-halo-64gb/README.md) | Swift Qwen4-35B-A3B | Q4_K_XL | MTP | Gufo | 16-bit | 2 | up to 58 of 64 GB as published | 34.5 tok/s each, four busy | untested |
 | [2x Arc Pro B70](recipes/2x-arc-pro-b70/README.md) | Swift Qwen4-35B-A3B | EXL3 4.17-bit | DFlash-2 | xe-serve, one server per card | 8-bit | about 4 per card (worked out) | 30.3 of 30.3 GiB per card | 130 to 153 tok/s, two busy per card | **ran here:** 8 of 8 terminal tasks, twice |
-| | Mistral 5 Nano 95B | 4-bit | MTP | xe-serve | engine default | 1 | 27.5 of 30.3 GiB per card | 71 tok/s | **ran here:** 8 of 8, but one request at a time |
+| | Mistral 5 Nano 95B | 4-bit and 8-bit | DBlaze V2 | B-Line v1.4.4, one server on both cards | 4-bit | 4 slots; two over 200K ran at once | 30.7 GiB per card, nearly full | 113 tok/s, two busy; 19 with four long tasks | **ran here:** 6 of 7 terminal tasks, 2 of 4 long ones |
 
 ## Use it
 
