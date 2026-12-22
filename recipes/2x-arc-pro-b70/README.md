@@ -32,6 +32,7 @@ llama.cpp (SYCL or Vulkan), vLLM for Intel GPUs, OpenVINO, Intel llm-scaler.
 
 Newest first. Models with a recipe are linked.
 
+- 2026-12-22 **[d3 27B](d3-27b-decision.md)** (decision model, not for coding): works on one card, 91.6% against Kev 27B's 88.7% on DecideBench v2.
 - 2026-12-22 **[Nanbeige4.3-33B](https://huggingface.co/Nanbeige/Nanbeige4.3-33B-INT4)** (B-Line has a preset): passed over, doesn't meet the need. The engine says one 256K session needs 26.8 GiB of KV memory at 8-bit, and one card has 13.9 GiB free; split over both cards it still can't hold two. One card tops out at 120,832 tokens. Good scores by the maker.
 - 2026-12-21 **[NemoChonk Nano 95B A7B](nemochonk-nano-95b-a7b.md)** (Mistral): tried on xe-serve and on B-Line. On xe-serve it passed 2 of 2 terminal tasks and one 253K-token prompt. Recipe written, on B-Line for two sessions; its commands are untested.
 - 2026-12-22 **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md)** (Meta): works, one server on each card. The 2026-12-21 entry said it lost facts in long prompts. That was a mistake in the check: every real question was answered correctly, and what it "missed" was a planted instruction it refused as a prompt injection.
@@ -45,7 +46,7 @@ Newest first. Models with a recipe are linked.
 - 2026-12-21 **Disciplined-Qwen4, Darwin 35B and other Qwen4 repacks:** passed over, not checked further.
 - 2026-12-21 **BerryLM OS 18B-A3B:** passed over. Russian and English, maker's scores only, about level with Qwen3.6-35B.
 - 2026-12-21 **Inkling 2 Mini Base, Olmo Research Preview 72B, Youtu-VL-A4B Base:** passed over. Base models, not agents.
-- 2026-12-21 **Small or single-purpose models** (MolmoWeb 2, Granite Switch 4.2, Nemotron 3.5 Decision 8B, Clef 2, jina-decision, O11y-1 Flash, Nanbeige4.3-3B, Viridian, Dust, Bienenelfe Mini, Relic Y2K, SmolSwarm 9B, Sage-Decision 1.5, Realtime1-Mini-Thinker): passed over. Not general coding agents for this machine.
+- 2026-12-21 **Small or single-purpose models** (MolmoWeb 2, Granite Switch 4.2, O11y-1 Flash, Nanbeige4.3-3B, Viridian, Dust, Bienenelfe Mini, Relic Y2K, SmolSwarm 9B, Sage-Decision 1.5, Realtime1-Mini-Thinker): passed over. Not general coding agents for this machine.
 - 2026-12-21 **DeepSeek-V4.1-Flash-1214, Mistral 5 Flash, Hydra 1 Flash, INTELLECT-4, Nex-N3, Nex-IC, Nex-IC-Flash:** too big, about 180B to 763B parameters against 64 GB of card memory.
 - 2026-12-15 **[Qwen4-35B-A3B](qwen4-35b-a3b.md):** working, on both cards.
 - 2026-12-15 **MiniCPM5-15B-A2.5B:** passed over. Clearly weaker in independent tests (110 of 129).
