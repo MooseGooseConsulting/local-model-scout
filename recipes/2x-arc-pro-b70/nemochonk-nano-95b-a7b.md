@@ -1,7 +1,7 @@
 # NemoChonk (Mistral 5 Nano) 95B-A7B on 2x Arc Pro B70
 
-**Status:** untested. First run of the published command started 2026-12-22.
-**Date:** 2026-12-21
+**Status:** works, falls short. It passed every test task, but answers one request at a time, and this machine needs two.
+**Date:** 2026-12-22
 
 **License:** Mistral 5 Ecosystem Open-Weight License, not plain MIT. If you or an affiliate run a Model-as-a-Service business, or have over US$1 billion in revenue over 12 months, you need a separate commercial license before any use. Temporary internal testing and evaluation are exempt. https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
 
@@ -30,15 +30,17 @@ xe-serve serve --model <model-dir> --tp 2 --mtp-k 3 --max-seq 262144
 None to the settings. We added an address and a model name.
 
 ## Speed and size
-The author measured, on two B70s: 163 to 172 tok/s, reading prompts at 6,791 tok/s at 4K tokens down to 1,912 at 256K, and 26.2 GiB used on each card. Ours: not measured yet.
+The author measured, on two B70s: 163 to 172 tok/s, reading prompts at 6,791 tok/s at 4K tokens down to 1,912 at 256K, and 26.2 GiB used on each card.
+
+**Ran here:** 71 tok/s, averaged over 153,982 tokens. 27.5 of 30.3 GiB used per card. That's less than half the author's speed. The likely reason is that this machine's cards sit at PCIe 3.0 x8 with no direct transfer between them, so splitting a model goes through system memory. We haven't proved that.
 
 It serves one request at a time across two cards.
 
 ## Harness
-Terminal-Bench 2.0 through Harbor 0.28.0, 8 tasks.
+Terminal-Bench 2.0 through Harbor 0.28.0, 8 tasks, one at a time: **8 of 8** in 43 minutes, no GPU faults. One try each. These tasks don't use long inputs.
 
 ## What we ran
-- **2026-12-22:** started the published command.
+- **2026-12-22:** the published command on v0.18.0. 8 of 8 tasks passed.
 - **2026-12-21** (from the machine page): on xe-serve, 2 of 2 terminal tasks and one 253K-token prompt passed. Also tried on B-Line. Versions and commands weren't recorded.
 
 ## Problems and fixes
