@@ -55,6 +55,18 @@ On Swift, both finished all eight in about 15 minutes, `cobol-modernization` wit
 
 The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents inside the task containers can reach it without giving them the machine's own network.
 
+## Long tasks: DeepSWE 1.1
+Real changes to real repos, graded by tests, on the two per-card servers, two tasks at a time per card. [DeepSWE 1.1](https://huggingface.co/datasets/datacurve/deep-swe) through Harbor 0.28.0 with [opencode](https://github.com/sst/opencode) v2 (window set to 262,144, replies to 65,536). Eight tasks drawn at random (seed 1222): `opa-template-string-reconstruction`, `kombu-virtual-queue-dead-lettering`, `oxvg-structural-selector-preservation`, `abs-stepped-slices`, `mnamer-daemon-watch-lifecycle`, `query-persist-restored-query-state`, `sqlite-utils-safe-import-checkpoints`, `helm-unified-manifest-stream`. Ran here 2026-12-22:
+
+- **6 of 7 passed.** `abs-stepped-slices` failed. The eighth, `helm`, was lost to a clash while building a test image and isn't counted.
+- **Inputs grew to 93K to 223K tokens** over 39 to 181 steps per task. This is the first test here with long inputs that grades the result.
+- **11 to 38 minutes per task.** 105M input tokens in all, 98% of them reused from the cache; 885K written.
+- **Writing:** 125 tok/s per request with two busy per card.
+
+One run of seven tasks; not enough to rank models.
+
+The server has to listen where the task containers can reach it (`--host` on Docker's bridge address) and Harbor needs `--allow-agent-host` for it, because these tasks have no network. Harbor also needs Docker's buildx for its network-control image.
+
 ## On the B-Line engine
 [`derikn/Swift-Qwen4-35B-A3B-B-Line-int4`](https://huggingface.co/derikn/Swift-Qwen4-35B-A3B-B-Line-int4) `d0bedbfd`, a pack published by a two-B70 owner, on [B-Line](https://github.com/nxtlvlyt/b-line) `1f22c08` built with compute-runtime 26.44. The pack's one-card command, once per card:
 
@@ -81,3 +93,4 @@ xe-serve's [copy](#commands) did better on tasks; this one writes about 40% fast
 - 2026-12-22: second run of both. Same scores; the speed difference seen in the first run did not repeat.
 - 2026-12-22: pi and mini-swe-agent, 8 of 8 each, no GPU faults.
 - 2026-12-22: B-Line pack, 7 of 8, no GPU faults.
+- 2026-12-22: DeepSWE 1.1, 6 of 7, contexts to 223K, no GPU faults.
