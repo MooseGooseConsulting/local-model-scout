@@ -121,7 +121,7 @@ Nothing run here. Seen elsewhere:
 
 ## Why this one
 - Artificial Analysis index v5.1, read 2026-12-19: 31, against 24 for Qwen4-35B-A3B. [Source](https://isdept.ai/insights/open-weight-models/)
-- **This is now the fallback.** Perence reads long prompts more than twice as fast and is the one to try first. See the [side-by-side](README.md).
+- **Perence** and **Basalt** are engines built for this generation of card. At similar prompt sizes neither publishes a clear lead. See the [side-by-side](README.md).
 - **vLLM's own recipe** is unpatched and easier to maintain, but publishes no long-context results for this card.
 
 ## History

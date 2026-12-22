@@ -3,11 +3,10 @@
 **What it's for:** coding agents with long context. How many sessions at once wasn't said; two of 256K is assumed.
 **Searched through:** not finished. Started 2026-12-21; releases were searched, but not until two searches in a row found nothing new.
 
-## What to run
-**Muse Glimmer 1.5 30B.** Try Perence first and keep the vLLM recipe as the fallback. Nobody has run either one on this machine.
+## What to try first
+**Muse Glimmer 1.5 30B on the vLLM recipe.** Nothing here has been run on this machine. Every number is an author's.
 
-- **Perence** reads a 262K prompt in about 16 s, against 39 s, and keeps KV at 8-bit instead of 4-bit. Coding agents mostly read long prompts. It's young, though, and all its numbers are its author's.
-- **vLLM** installs with two commands, pins every version, and writes code faster for a single session.
+It has the only complete set of commands, a measured memory total, and a reading speed measured with real 262K-token prompts. An earlier version of this page put Perence first because its README lists a 262K prompt read in 16.5 s. That was a mistake: its test counts four characters as one token and repeats six sentences. By the model's own tokenizer that prompt is about 143,000 tokens, which makes the two about level.
 
 | | Perence | vLLM (`mxfp0`) | Basalt |
 |---|---|---|---|
@@ -21,8 +20,8 @@
 | **Total on the card** | about 25 GiB of 31.8, calculated | 30.1 GiB, measured | not published |
 | **Writing, one session** | 203 tok/s, mixed prompts | 256 to 296 code, 161 prose | 292 conversation, 199 prose |
 | **Writing, several** | 1,093 tok/s over 8 | 818 to 878 over 4 | 476 over 4, 635 over 8 |
-| **Reading about 128K** | 6.3 s | about 15 to 25 s | about 25 s |
-| **Reading 262K** | 16.5 s | 39 s | not published |
+| **Reading** | labeled 262K, really about 143K: 16.5 s, or 8,700 tok/s | 105K: 11.6 s, or 9,100 tok/s | 128K: about 25 s, or 5,300 tok/s |
+| **Reading a real 262K** | not published | 39 s | not published |
 | **Source** | [`3cf5e7e`](https://github.com/PcificLtd/perence/tree/3cf5e7e) README and `vram_planner.rs` | [`c97bc01`](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090/tree/c97bc01) README and `serve.sh` | [`99ea07f`](https://github.com/jesdga95/basalt/tree/99ea07f39) `docs/models/museglimmer.md` |
 
 Each author measured on their own RTX 5090 with their own prompts, so the writing speeds don't line up exactly. NInfer doesn't support this model.
