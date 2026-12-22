@@ -1,0 +1,12 @@
+{
+  "name": "local-model-scout",
+  "description": "Finds newer models for the hardware you own and records how to serve them.",
+  "owner": { "name": "MooseGooseConsulting" },
+  "plugins": [
+    {
+      "name": "local-model-scout",
+      "source": "./plugins/local-model-scout",
+      "description": "Finds newer models for the hardware you own, finds the engine that serves them there, and records how in a shared recipe."
+    }
+  ]
+}

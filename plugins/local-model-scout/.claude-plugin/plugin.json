@@ -1,0 +1,10 @@
+{
+  "name": "local-model-scout",
+  "version": "0.1.0",
+  "description": "Finds newer models for the hardware you own, finds the engine that serves them there, and records how in a shared recipe.",
+  "author": { "name": "MooseGooseConsulting" },
+  "homepage": "https://github.com/MooseGooseConsulting/local-model-scout",
+  "repository": "https://github.com/MooseGooseConsulting/local-model-scout",
+  "license": "MIT",
+  "keywords": ["local-llm", "inference", "models", "gpu", "recipes"]
+}
