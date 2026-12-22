@@ -3,7 +3,7 @@
 **Status:** works
 **In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit on xe-serve v0.18.0, one server on each card, 8 of 8 terminal tasks on every run so far, with three different coding agents; 130 to 153 tok/s per agent.
 
-"Ran here" means measured on this machine on 2026-12-22. Everything about the engine, the flags and the other files is the same as the [Qwen4 recipe](qwen4-35b-a3b.md); only the checkpoint differs.
+"Ran here" means measured on this machine on 2026-12-22.
 
 ## What it is
 | | Value | From |
@@ -11,7 +11,7 @@
 | Checkpoint | `SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw`, `c7150aa81672e161e6a2af3f5652d74a8b8b7b7e`. About 19 GiB without its copy of the lookup table | ran here |
 | Original model | [`ukisai/Swift-Qwen4-35B-A3B`](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B), Apache-2.0 | model card |
 | Lookup table | `SergiioB/Qwen4-35B-A3B-PLE` `7bccf985`, `ngram_int8_row128.bin`. The checkpoint's own table is byte-for-byte the one Qwen4 ships | file hashes |
-| Drafter | `RadixArk/Qwen4-35B-A3B-Dflash2` `162f0a55`, made for the base model | ran here |
+| Drafter | `nxtlvltech/DBlaze-FT-Qwen4-35B-A3B` in the main command; `RadixArk/Qwen4-35B-A3B-Dflash2` `162f0a55` in the four-session one | ran here |
 | Engine | `ghcr.io/sergiiob/xe-serve:v0.18.0`, `sha256:472c2b59bafd36fada6afb4c3f674bb00265adc7031ccd06875957eba393d7a0` | ran here |
 
 ## Commands
@@ -22,21 +22,48 @@ hf download SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw --revision c7150aa81672e
   --exclude ngram_embedding.safetensors --local-dir "$MODELS/swift-qwen4-exl3-4.17"
 ```
 
-Then run the [Qwen4 recipe](qwen4-35b-a3b.md)'s two servers with `$MODELS/swift-qwen4-exl3-4.17:/model:ro` in place of the Qwen4 folder.
+You also need the lookup table (from the Qwen4 recipe) and the publisher's drafter and vision file:
 
-The publisher's own [`serve-b70.sh`](https://huggingface.co/SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw/blob/c7150aa81672e161e6a2af3f5652d74a8b8b7b7e/serve-b70.sh) wasn't run: it turns off reuse of earlier input (`--no-prefix-cache`), which makes every agent turn read the whole conversation again.
+```bash
+hf download nxtlvltech/DBlaze-FT-Qwen4-35B-A3B --exclude "*.gguf" --local-dir "$MODELS/dblaze-ft"
+hf download SharkQuant/Swift-Qwen4-35B-A3B-XeBit4.9 qwen4_vision.safetensors --revision 8718441be0bdf303c1a4483ae7f6de93db93c7a1 --local-dir "$MODELS/swift-vision"
+```
+
+**Start one server on each card.** These are the settings in the publisher's own B70 script, [`serve-b70.sh`](https://huggingface.co/SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw/blob/c7150aa81672e161e6a2af3f5652d74a8b8b7b7e/serve-b70.sh):
+
+```bash
+for d in 0 1; do
+docker run -d --name swift-card$d --network host --device /dev/dri \
+  --user "$(id -u):$(id -g)" \
+  --group-add "$(getent group render | cut -d: -f3)" --group-add "$(getent group video | cut -d: -f3)" \
+  --cap-drop ALL --security-opt no-new-privileges --ulimit memlock=-1 -e HOME=/tmp \
+  -e XE_GDN_FUSED_M8=1 -e XE_DFLASH_ADAPTIVE_K=1 -e XE_DFLASH_TREE=0 \
+  -v "$MODELS/swift-qwen4-exl3-4.17:/model:ro" -v "$MODELS/qwen4-ple:/ple:ro" \
+  -v "$MODELS/dblaze-ft:/draft:ro" -v "$MODELS/swift-vision:/vision:ro" \
+  ghcr.io/sergiiob/xe-serve:v0.18.0 serve --model /model --no-mtp --dflash /draft --dflash-k 7 \
+  --vision /vision/qwen4_vision.safetensors --vision-residency ram \
+  --ngram-table /ple/ngram_int8_row128.bin --ngram-residency nvme \
+  --prefill-chunk 4096 --prefill-layer-slice 2 --max-concurrent 2 --max-seq 524288 --kv-quant int8 \
+  --prefix-cache-mb 2048 --no-update-check --device $d --host 127.0.0.1 --port 1830$d --served-model-name swift
+done
+```
+
+**We changed:** `--prefix-cache-mb 2048` in place of `--no-prefix-cache`, which is what the model card says to do for caching, and agents need it; xe-serve v0.18.0 in place of v0.15.0-rc.2; one server per card; no 16,384-token default reply limit.
+
+**For four sessions per card instead of two,** use the [Qwen4 recipe](qwen4-35b-a3b.md)'s command with this checkpoint. Every result below that isn't in the "publisher's setup" column used that one.
 
 ## Results
 Ran here 2026-12-22, a server on each card.
 
-| | Swift | Qwen4, same setup |
-|---|---|---|
-| Terminal-Bench 2.0, 8 tasks, two at a time per card | 8 of 8, 8 of 8 | 7 of 8, 7 of 8 |
-| Writing, per request on those tasks | 153, 130 tok/s | 131, 127 tok/s |
-| Tokens written for the 8 tasks | 196K, 226K | 230K, 260K |
-| A new long prompt (median, about 190K) | 38 s | 38, 39 s |
-| The next turn of a conversation over 200K | 0.1 s | 0.1 s |
-| Memory | card fills completely | card fills completely |
+| | Publisher's setup | Qwen4 recipe's command, with Swift | The same, with stock Qwen4 |
+|---|---|---|---|
+| Terminal-Bench 2.0, 8 tasks, two at a time per card | 8 of 8 | 8 of 8, 8 of 8 | 7 of 8, 7 of 8 |
+| Writing, per request on those tasks | 149 tok/s | 153, 130 tok/s | 131, 127 tok/s |
+| Tokens written for the 8 tasks | 195K | 196K, 226K | 230K, 260K |
+| A new 246K prompt | 44 to 51 s | 49 to 52 s | 51 to 52 s |
+| The next turn of a conversation over 200K | 0.1 s | 0.1 s | 0.1 s |
+| Sessions per card | 2, sharing 524K tokens | 4 | 4 |
+| Peak memory per card | **25.1 GiB** | 30.3 GiB, full | 30.3 GiB, full |
 
 With terminus-2 the whole difference in score is one task, `cobol-modernization`: Swift passes it just as the time limit runs out, and Qwen4 isn't done by then. With the two agents below, Qwen4 passes it easily, so **the gap depends on the agent**. Swift does write about 13% to 15% less for the same work. Speed is the same within the spread of two runs.
 
@@ -91,7 +118,8 @@ xe-serve's [copy](#commands) did better on tasks; this one writes about 40% fast
 
 ## What's missing
 - Harder or longer tasks: eight short ones can't separate the two well.
-- A second B-Line run, and the publisher's own drafter.
+- A second B-Line run.
+- Long tasks on the publisher's setup.
 
 ## History
 - 2026-12-22: first run. 8 of 8 tasks, no GPU faults.
@@ -99,3 +127,4 @@ xe-serve's [copy](#commands) did better on tasks; this one writes about 40% fast
 - 2026-12-22: pi and mini-swe-agent, 8 of 8 each, no GPU faults.
 - 2026-12-22: B-Line pack, 7 of 8, no GPU faults.
 - 2026-12-22: DeepSWE 1.1, 7 of 8 against stock Qwen4's 6 of 7, contexts to 223K, no GPU faults.
+- 2026-12-22: ran the publisher's own setup, 8 of 8. Now the main command: same results, less memory, and published for this model on this card.
