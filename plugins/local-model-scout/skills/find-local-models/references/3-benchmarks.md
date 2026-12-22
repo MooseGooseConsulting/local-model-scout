@@ -1,6 +1,6 @@
 # 3. Benchmarks
 
-For each model from step 2, find how good it is. One model per search.
+First drop the models that are clearly too big for this machine. For each one left, find how good it is. One model per search.
 
 Look for someone other than the maker who tested it: *independent benchmark results for <model>*. Then read the maker's model card.
 
