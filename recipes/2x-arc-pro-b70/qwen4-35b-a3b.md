@@ -72,6 +72,9 @@ Good at long tool-using work for its size: about 3B of its 35B parameters are ac
 - **B-Line INT8 across both cards:** closer to the original model by its author's numbers. Started once, never finished testing.
 - **XeBit 8.6 on xe-serve:** weights downloaded, never run.
 - **Newer xe-serve:** v0.18.0 is out and may be faster. Try it next.
+- **B-Line v1.4.2** (`bded62d2f6`, 2026-12-21): newer than the trial on this page. Its author measured 16 users and a 1M-token prompt on two B70s.
+- **CrocInfer** (`NoobBandi/CrocInfer`): two cards but one request at a time, so it doesn't meet the two-session need.
 
 ## History
 - 2026-12-22: written from the 2026-12-15 trial. Checked upstream: engine moved a lot, both checkpoints unchanged.
+- 2026-12-21: searched again for engines. xe-serve's newest release is v0.18.0 (`34e833078f`), `main` at `9982f33f38`. Both checkpoints unchanged. Nothing run; the recipe stays on `98d8694`.

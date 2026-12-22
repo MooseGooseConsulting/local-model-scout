@@ -46,8 +46,8 @@ Close to Qwen4 in independent tests, and strong at document work. Small enough f
 ## Other routes
 Speeds are the authors' own. None but Strata has been run here.
 - **Strata, SQ-20 pack** (`strata-engine/Inkling-2-Mini-Strata`): tried 2026-11-30. Its launcher hung measuring drafting, with GPU resets in the kernel log at the same time. Starting it by hand with drafting off worked, but reading a long prompt ran at about 99 tok/s, too slow to use. Try again when its Intel engine is newer.
-- **`Danmoreng/intel-b70-inkling2-mini-vllm`:** converted 4-bit weights, 262K context, claims 116 to 166 tok/s at 180 W. The most promising one to try next.
-- **`riceharvest/b70-qwen38-cookbook`:** official weights, compressed memory for sessions, claims two 256K sessions on one card. Try if concurrency matters.
+- **`Danmoreng/intel-b70-inkling2-mini-vllm`:** converted 4-bit weights, 262K context, claims 116 to 166 tok/s at 180 W. Its server script stops at 22:44 Berlin time every day, so edit that line first (read at the source 2026-12-22).
+- **`riceharvest/b70-qwen38-cookbook`:** official weights, compressed memory for sessions, claims two 256K sessions on one card. The most promising one to try next. That setting compresses session memory about 7.5x, so test recall in long prompts.
 - **`arcitech-psp/inkling-arc`:** claims 4 sessions of 131K.
 - **`MarcAldrich/Inkling-2-Mini-Intel-Arc-Pro-B70`:** GGUF weights in a container, claims 85 tok/s, slower at reading prompts.
 - **`marfrit/arcint`:** OpenCL, slower by its own numbers, but very active.
@@ -56,4 +56,5 @@ Speeds are the authors' own. None but Strata has been run here.
 ## History
 - 2026-11-30: tried two routes.
 - 2026-12-15: searched for engines and found the other routes.
+- 2026-12-21: searched again. Two routes above updated.
 - 2026-12-22: written from the November notes. PR #69186 has merged, and the checkpoint has moved.
