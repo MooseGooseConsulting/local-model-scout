@@ -1,7 +1,7 @@
 # Swift Qwen4-35B-A3B on 2x Arc Pro B70
 
 **Status:** works
-**In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit on xe-serve v0.18.0, one server on each card, 8 of 8 terminal tasks, 153 tok/s per agent.
+**In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit on xe-serve v0.18.0, one server on each card, 8 of 8 terminal tasks on both of two runs, 130 to 153 tok/s per agent.
 
 "Ran here" means measured on this machine on 2026-12-22. Everything about the engine, the flags and the other files is the same as the [Qwen4 recipe](qwen4-35b-a3b.md); only the checkpoint differs.
 
@@ -31,19 +31,20 @@ Ran here 2026-12-22, a server on each card.
 
 | | Swift | Qwen4, same setup |
 |---|---|---|
-| Terminal-Bench 2.0, 8 tasks, two at a time per card | 8 of 8 | 7 of 8 |
-| Writing, per request on those tasks | 153 tok/s | 131 tok/s |
-| Tokens written for the 8 tasks | 196K | 230K |
-| A new long prompt | 190K in 38 s, 246K in 52 s | 189K in 38 s, 246K in 51 s |
-| The next turn of a conversation that long | 0.1 s | 0.1 s |
+| Terminal-Bench 2.0, 8 tasks, two at a time per card | 8 of 8, 8 of 8 | 7 of 8, 7 of 8 |
+| Writing, per request on those tasks | 153, 130 tok/s | 131, 127 tok/s |
+| Tokens written for the 8 tasks | 196K, 226K | 230K, 260K |
+| A new long prompt (median, about 190K) | 38 s | 38, 39 s |
+| The next turn of a conversation over 200K | 0.1 s | 0.1 s |
 | Memory | card fills completely | card fills completely |
 
-One try each, on eight tasks: not enough to say Swift is better. Its COBOL pass came as the task's time limit ran out.
+The whole difference in score is one task, `cobol-modernization`. Swift passes it just as the time limit runs out, twice. Qwen4 isn't done by then, twice. Swift also writes about 13% to 15% less for the same work. Speed is the same within the spread of two runs.
 
 ## What's missing
-- A second run (under way).
+- Harder or longer tasks: eight short ones can't separate the two well.
 - Answers right with full windows: not graded.
 - The B-Line engine's copy of Swift, and the publisher's own drafter.
 
 ## History
 - 2026-12-22: first run. 8 of 8 tasks, no GPU faults.
+- 2026-12-22: second run of both. Same scores; the speed difference seen in the first run did not repeat.

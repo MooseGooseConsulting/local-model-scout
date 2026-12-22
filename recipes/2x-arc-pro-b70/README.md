@@ -1,12 +1,12 @@
 # 2x Intel Arc Pro B70
 
 ## What to run
-**Run [Qwen4-35B-A3B](qwen4-35b-a3b.md), one server on each card.** [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md) also works for two agents with inputs of about 254K tokens, and it passed 6 of 8 terminal tasks. But it reads a new prompt that long in about 6 minutes, where Qwen4 reads 246K tokens in about 51 seconds. Later turns in the same conversation start in 1 second. Try Glimmer when its better published scores matter more than the wait.
+**Run [Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md), one server on each card.** It's the [Qwen4 setup](qwen4-35b-a3b.md) with a fine-tuned checkpoint: 8 of 8 terminal tasks on two runs against 7 of 8 on two, by one task. [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md) also works for two agents with inputs of about 254K tokens, and it passed 6 of 8 terminal tasks. But it reads a new prompt that long in about 6 minutes, where Qwen4 reads 246K tokens in about 51 seconds. Later turns in the same conversation start in 1 second. Try Glimmer when its better published scores matter more than the wait.
 
 | Option | Checkpoint and format | Engine | Memory used | Two 256K sessions at once | Terminal-Bench 2.0, same 8 tasks | Reading a long new prompt | Writing, per agent | Where the numbers came from |
 |---|---|---|---|---|---|---|---|---|
 | Qwen4-35B-A3B | EXL3 4.17-bit | xe-serve v0.18.0, one server per card | 30.3 GiB per card (pool fills it) | about 4 per card, worked out; not tested | 7 of 8, 2 at a time per card | 246K in about 51 s; next turn 0.1 s | 131 tok/s, 2 busy per card | ran here 2026-12-22 |
-| Swift Qwen4-35B-A3B | EXL3 4.17-bit | xe-serve v0.18.0, one server per card | 30.3 GiB per card (pool fills it) | about 4 per card, worked out; not tested | 8 of 8, 2 at a time per card | 246K in about 52 s; next turn 0.1 s | 153 tok/s, 2 busy per card | ran here 2026-12-22 |
+| Swift Qwen4-35B-A3B | EXL3 4.17-bit | xe-serve v0.18.0, one server per card | 30.3 GiB per card (pool fills it) | about 4 per card, worked out; not tested | 8 of 8 twice, 2 at a time per card | 246K in about 52 s; next turn 0.1 s | 130 to 153 tok/s, 2 busy per card | ran here 2026-12-22 |
 | Muse Glimmer 1.5 30B | Meta INT4 | xe-serve v0.18.0, one server per card | 19.5 GiB per card | yes, both answered correctly | 6 of 8, 2 at a time | 254K in 370 to 376 s | 45 and 54 tok/s, 2 busy | ran here 2026-12-22 |
 
 Eight tasks are too few to rank the two on quality, and nothing here has graded coding work with long inputs.
@@ -38,7 +38,7 @@ Newest first. Models with a recipe are linked.
 - 2026-12-21 **Matilda Quokka 1 40B:** passed over for now. Maker's scores only, a dense 40B (slower per token), and a new architecture needing patched engines.
 - 2026-12-21 **Sage-Evolve-35B:** passed over for now. Maker's scores only. Claims strong long-context recall, so worth a look if someone independent confirms it.
 - 2026-12-21 **edama-petit 31B A3B:** passed over. Japanese-focused research preview, maker's scores only.
-- 2026-12-22 **[Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md):** works, 8 of 8 tasks against Qwen4's 7 on the same setup. One try each.
+- 2026-12-22 **[Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md):** works, 8 of 8 tasks against Qwen4's 7 on the same setup, on two runs each.
 - 2026-12-21 **ThinkingCap-Qwen4** (a Qwen4 fine-tune that thinks less): not tried. Its copy for this engine has no published B70 command.
 - 2026-12-21 **Pack of Pups, Loyal 6GB** (very small ternary copies): passed over; this machine has room for bigger ones. One tester's Pups copy [finished 1 of 4 big builds against 4 of 4](https://zolotube.com/watch?v=7F0lFda-B8Q) for 4-bit Qwen4.
 - 2026-12-21 **Disciplined-Qwen4, Darwin 35B and other Qwen4 repacks:** passed over, not checked further.
