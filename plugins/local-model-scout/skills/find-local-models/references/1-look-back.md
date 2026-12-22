@@ -1,5 +1,7 @@
 # 1. Look back
 
+**The goal of the whole pass: find a published recipe that fits this hardware, and run it as written.** Everything from here to step 7 is how you find the right one. If the machine already has a good published recipe that nobody has run, run that first.
+
 Find out what's already known, so you don't repeat it.
 
 1. Get the latest `main`. List open pull requests that touch `recipes/` and read those too. They may hold work that hasn't merged.

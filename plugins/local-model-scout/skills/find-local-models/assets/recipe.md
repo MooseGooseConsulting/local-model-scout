@@ -13,13 +13,16 @@
 <Commands, from a clean machine.>
 
 ## Serve
-<The exact command. How to tell it's ready.>
+<The author's command, word for word, and a link to the line it's on. How to tell it's ready.>
+
+## Changes
+<Anything we had to change, and why. "None" is the best answer.>
 
 ## Check it
 <One request, and what a good answer looks like.>
 
-## How it does
-<Coming back to a full session. How many full sessions. Speed per agent with all busy. Answers right with full windows. Reading a long new prompt. "Not checked" is fine.>
+## Speed and size
+<What we measured next to what the author measured. Card memory used.>
 
 ## Harness
 <A public one, run as shipped. Name, version, and what it covered.>
@@ -32,9 +35,6 @@
 
 ## Why this model
 <What it's good for. Benchmarks with who ran them, the date, and a link.>
-
-## Try next
-<The next change most likely to help, and why.>
 
 ## Other routes
 <One line each: why not this one, and what would change that.>

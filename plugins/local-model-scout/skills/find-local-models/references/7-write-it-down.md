@@ -3,7 +3,7 @@
 **The recipe.** One file per model, in the folder for that hardware. Copy [../assets/recipe.md](../assets/recipe.md) for a new one. Fill in what you know and leave the rest blank. A blank section tells the next agent what's left to do.
 
 - The recipe covers the route you chose. Every other route gets a line saying why not, and what would change that.
-- Commands are copied exactly, with the source of each piece.
+- The author's command goes in word for word, with a link to it. Anything you had to change goes under "Changes", with the reason. If you didn't need to change anything, say "none".
 - If nobody has run it here, it's **untested**.
 - When updating one, add to History. Don't rewrite old lines.
 

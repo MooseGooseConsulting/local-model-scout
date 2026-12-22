@@ -5,7 +5,11 @@ description: Finds newer, better or faster models for hardware someone owns, fin
 
 # Find local models
 
-Start from a machine. End with a recipe another agent can use without repeating your search.
+**Find a recipe somebody already got running on this hardware. Run it exactly as they wrote it. Stop there.**
+
+People who build engines for a card publish the command that works best on it. That command is the answer. Your job is to find the right one for the best current model, run it, and write down how it went. Don't design your own setup, combine flags from different places, or tune.
+
+Change something only when the published command won't start or doesn't do what the machine is for. Make the smallest change that fixes that, and write down what and why.
 
 The recipes live in a git repo, not in this skill's folder. If you're already in a checkout of `local-model-scout`, use it. Otherwise clone `https://github.com/MooseGooseConsulting/local-model-scout` and work there. The repo is public, so it doesn't say how to reach anyone's machine. Get that from the person asking, or their own notes.
 
@@ -23,13 +27,14 @@ Do these in order. Open each file when you reach that step. Each step uses what 
 2. [New models](references/2-new-models.md): what's come out?
 3. [Benchmarks](references/3-benchmarks.md): how good are they?
 4. [Shortlist](references/4-shortlist.md): which are worth an engine search, and why?
-5. [Engines](references/5-engines.md): what serves them on this hardware?
+5. [The recipe](references/5-engines.md): who has published one for this model on this hardware?
 6. [Check the sources](references/6-check-sources.md): is each piece what it claims to be today?
 7. [Write it down](references/7-write-it-down.md): the recipe, the machine page, the pull request.
-8. [Tune it](references/8-tune-it.md): get the most out of the whole machine. Needs access to it.
+8. [Run it](references/use-a-recipe.md), as published, if you can reach the machine.
 
-## Two things that go wrong
+## Three things that go wrong
 
+- **Tinkering.** If you're choosing flags, you've left the job. Go back to the published command.
 - **Packing steps together.** One search that asks for new models that fit in 64 GB with good benchmarks and an engine finds none of them well. Search for one thing at a time.
 - **Working from memory.** Models, forks and patches change weekly. If you didn't read it today, look it up.
 

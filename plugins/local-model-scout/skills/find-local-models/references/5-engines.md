@@ -1,6 +1,8 @@
-# 5. Engines
+# 5. The recipe
 
-Find what serves each pick on this hardware. One model per search.
+Find a published recipe for each pick: a repo that serves this model, on this hardware, with the exact command and the speed its author measured. One model per search.
+
+Take the one made for the same cards, and the same number of them, on the newest release. Copy the command word for word and link to the line it's on. Check the engine's setup guide and release notes too, since the best command is often there and not in the README.
 
 **First, something tuned.** Search for: *a git repository with an engine optimized for serving <model> on <hardware>*. Use the names listed on the machine page, since people rarely use the full product name. Rank repos with launch commands and speeds measured on that hardware. Read the README of anything that looks real.
 
@@ -12,4 +14,4 @@ There may be several. They're often built from each other: a fork, a plugin, a p
 
 **Still nothing?** That's a result. Write "none found as of <date>", what you searched, and when to look again. Two weeks is reasonable for a new model. Then try the next candidate from step 4.
 
-**Done when** every pick has a route or a dated "none found".
+**Done when** every pick has a published command with a link to it, or a dated "none found".
