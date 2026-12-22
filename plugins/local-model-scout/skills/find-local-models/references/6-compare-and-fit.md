@@ -25,7 +25,7 @@ Do this for each row. You need the model's `config.json` and the sizes of its fi
 6. **Sessions that fit:** (usable card memory - weights - drafter - everything else) / KV for one session. The engine's own limit may be lower. Give both.
    Watch for shared space. "512K x 32" can mean 32 sessions sharing 512K tokens, which is two full 256K sessions. The code or config that sizes the KV space will tell you.
 
-**Several cards:** weights and KV split between them, but "everything else" repeats on every card. **Parts in RAM or SSD:** do the same sum for RAM, and count what gets read back for each token, since that sets the speed.
+**Several cards:** weights and KV split between them, but "everything else" repeats on every card. **Parts in RAM or SSD:** do the same sum for RAM, and count what gets read back for each token, since that sets the speed. It all crosses the card's link, so find out how fast that link is. An external card or a narrow slot can rule these recipes out.
 
 **Check it** against any total the author measured. If you're more than about 10% off, find out why before going on.
 
