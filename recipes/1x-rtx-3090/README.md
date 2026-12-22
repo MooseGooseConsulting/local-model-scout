@@ -45,4 +45,4 @@ Newest first. Models with a recipe are linked.
 - 2026-12-21 **Inkling 2 Mini:** passed over. Close to Qwen4 in independent tests (122 against 124 of 129). From search results, no repo opened. The 3090 setups found hold one 250K to 384K session; two only fit at 128K.
 - 2026-12-21 **Qwen3.8-27B:** passed over. Slightly better scores (127 of 129) but dense and slower, and its KV takes more room. On NInfer the two sessions share one 262K pool. Read in part.
 - 2026-12-21 **Qwen3.8 Flash-Next:** passed over. One tester's best for hard coding at 128K on this card, with experts in RAM. From one blog post, no repo opened, not checked for two sessions.
-- 2026-12-21 **Cascade 3 30B, Muse Glimmer 1.5 30B:** no engine search done in depth. Cascade has only the maker's scores; Glimmer lost facts in long prompts on the other machine.
+- 2026-12-21 **Cascade 3 30B, Muse Glimmer 1.5 30B:** no engine search done in depth. Cascade has only the maker's scores; Glimmer was passed over because it seemed to lose facts in long prompts on 2x Arc Pro B70. That turned out to be a mistake in the check (2026-12-22), so it's worth another look.

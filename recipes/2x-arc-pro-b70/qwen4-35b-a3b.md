@@ -33,7 +33,15 @@ Run `xe-serve doctor --model <folder>` first. It checks the machine and prints t
 xe-serve serve --model <model-dir> --tp 2 --tp-collective-dtype int8 --max-concurrent 4 --mtp-k 3 --max-seq 1048576
 ```
 
-We ran it on 2026-12-22 with the lookup table added. It did worse than our own mix below: 4 of 8 tasks against 7 of 8, and 83 tok/s per request against 131. The main difference is that it uses a different drafter. The README's own two-card command uses the same drafter as ours (`--dflash --dflash-k 7`), and hasn't been run as written.
+**Don't run it with this checkpoint.** `--mtp-k 3` does nothing here: v0.18.0 can't use the drafter packed inside these weights, switches drafting off at startup and carries on. The log says `Auto-disabled embedded EXL3 MTP weights`. It needs `--mtp-weights` with `qwen4_mtp_1207_xebit4.safetensors` from `SergiioB/Qwen4-35B-A3B-PLE`. The lookup table also filled system memory on this 30 GB machine, so nothing was kept between turns.
+
+The [README](https://github.com/SergiioB/xe-serve/blob/v0.18.0/README.md) has two commands that suit these cards, and both name a drafter that works. The one for two B70s serves one request at a time unless told otherwise. The one for a single B70 serves four at 256K each:
+
+```bash
+# 1x Arc Pro B65 / B65 Super / B70 (32 GB VRAM) — low-latency coding
+xe-serve serve --model ~/models/Qwen4-35B-A3B-exl3-4.17 --ngram-table $PLE/ngram_int8_row128.bin \
+  --dflash --dflash-k 7 --max-concurrent 4 --kv-quant int8 --max-seq 262144 --prefill-layer-slice 2 --prefix-cache --port 8000
+```
 
 Our own mix:
 
@@ -70,7 +78,8 @@ Send this to `/v1/chat/completions` with no token limit: *What is the sum of all
 Terminal-Bench 2.0 through Harbor 0.28.0, 8 tasks, 4 at a time.
 
 ## What we ran
-- **2026-12-22, the command `doctor` prints:** Terminal-Bench 4 of 8 in 23 minutes, 83 tok/s per request with four busy, no GPU faults. `cobol-modernization`, `overfull-hbox` and `sanitize-git-repo` ran out of time, and `openssl-selfsigned-cert` was wrong. One try each.
+- **2026-12-22, the README's one-B70 command, a server on each card:** running now. One change, `--ngram-residency nvme`, because the table and the cache for earlier turns don't both fit in 30 GB of system memory.
+- **2026-12-22, the command `doctor` prints:** not a fair test. Drafting was off and no input was reused (0 tokens drafted, 0 of 1,477,251 input tokens from cache). Terminal-Bench 4 of 8 in 23 minutes, 83 tok/s per request with four busy, no GPU faults. `cobol-modernization`, `overfull-hbox` and `sanitize-git-repo` ran out of time, and `openssl-selfsigned-cert` was wrong. One try each.
 - **2026-12-22, this setup:** Terminal-Bench 7 of 8 in 15 minutes, no GPU faults. `cobol-modernization` ran out of time. Filled all 8 sessions and went back to each twice. The filler was random text, so it tests memory, not understanding.
 - **2026-12-22, old setup:** filled all 8 sessions. The first one gone back to had been forgotten and took 44 s to re-read, so we stopped.
 - **2026-12-15, old setup** (commit `98d8694d24`, no drafting, sessions kept in system memory): Terminal-Bench 7 of 8 in 19 minutes, 95 tok/s per request with four busy. Coding tasks 4 of 4, long prompts 4 of 4, both from an in-house script.
@@ -101,3 +110,4 @@ A separate copy on each card, four sessions each. The author's example for sever
 - 2026-12-22: written from the 2026-12-15 trial. Checked upstream: engine moved a lot, both checkpoints unchanged.
 - 2026-12-21: searched again for engines. xe-serve's newest release is v0.18.0 (`34e833078f`), `main` at `9982f33f38`. Both checkpoints unchanged. Nothing run; the recipe stays on `98d8694`.
 - 2026-12-22: moved to v0.18.0 with drafting and sessions saved to SSD. 38% faster per request, and full sessions now survive between turns.
+- 2026-12-22: corrected the entry for the `doctor` command. It had said the difference was a different drafter. There was no drafter running.
