@@ -40,6 +40,19 @@ Ran here 2026-12-22, a server on each card.
 
 The whole difference in score is one task, `cobol-modernization`. Swift passes it just as the time limit runs out, twice. Qwen4 isn't done by then, twice. Swift also writes about 13% to 15% less for the same work. Speed is the same within the spread of two runs.
 
+## Other coding agents
+Same servers, same 8 tasks, two at a time on one card each. Harbor 0.28.0 with the agent installed inside the task container; these agents send no sampling settings, and replies were limited to 65,536 tokens.
+
+| Agent | Passed | Tokens written | Input reused | Writing, per request |
+|---|---|---|---|---|
+| terminus-2 (above) | 8 of 8, 8 of 8 | 196K, 226K | about 70% | 153, 130 tok/s |
+| [pi](https://github.com/badlogic/pi-mono) | 8 of 8 | 149K | 97% | 138 tok/s |
+| mini-swe-agent | 8 of 8 | 130K | 98% | 147 tok/s |
+
+Both finished all eight in about 15 minutes, including `cobol-modernization` with time to spare.
+
+The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents inside the task containers can reach it without giving them the machine's own network.
+
 ## What's missing
 - Harder or longer tasks: eight short ones can't separate the two well.
 - Answers right with full windows: not graded.
@@ -48,3 +61,4 @@ The whole difference in score is one task, `cobol-modernization`. Swift passes i
 ## History
 - 2026-12-22: first run. 8 of 8 tasks, no GPU faults.
 - 2026-12-22: second run of both. Same scores; the speed difference seen in the first run did not repeat.
+- 2026-12-22: pi and mini-swe-agent, 8 of 8 each, no GPU faults.
