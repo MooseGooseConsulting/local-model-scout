@@ -55,12 +55,29 @@ On Swift, both finished all eight in about 15 minutes, `cobol-modernization` wit
 
 The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents inside the task containers can reach it without giving them the machine's own network.
 
+## On the B-Line engine
+[`derikn/Swift-Qwen4-35B-A3B-B-Line-int4`](https://huggingface.co/derikn/Swift-Qwen4-35B-A3B-B-Line-int4) `d0bedbfd`, a pack published by a two-B70 owner, on [B-Line](https://github.com/nxtlvlyt/b-line) `1f22c08` built with compute-runtime 26.44. The pack's one-card command, once per card:
+
+```bash
+CARD=0 MODEL=~/models/swift-qwen4-w4 DRAFTER=~/models-src/Qwen4-35B-A3B-Dflash2 scripts/b70/serve-1card.sh
+```
+
+Changes: `XEN_PLE_RESIDENT=0` (two servers don't fit in 30 GB with the lookup table in memory), `XEN_CONTEXT=262144`, `XEN_PREFIX_CACHE_GIB=4`. Ran here 2026-12-22:
+- **Terminal-Bench 2.0** with terminus-2: 7 of 8. `cobol-modernization` ran out of time.
+- **Writing:** 212 tok/s per request, against 130 to 153 on xe-serve. One run.
+- **A new long prompt:** 178K to 245K tokens in 35 to 50 s, about the same.
+- **Memory:** 16 slots of 256K sharing a pool of 1,048,576 tokens per card. System memory never dropped below 9 GiB free.
+- **Over the window:** a request whose input plus reply limit passes 262,144 tokens is refused with HTTP 400. A 246K prompt with a 16K reply limit was refused.
+
+xe-serve's [copy](#commands) did better on tasks; this one writes about 40% faster.
+
 ## What's missing
 - Harder or longer tasks: eight short ones can't separate the two well.
 - Answers right with full windows: not graded.
-- The B-Line engine's copy of Swift, and the publisher's own drafter.
+- A second B-Line run, and the publisher's own drafter.
 
 ## History
 - 2026-12-22: first run. 8 of 8 tasks, no GPU faults.
 - 2026-12-22: second run of both. Same scores; the speed difference seen in the first run did not repeat.
 - 2026-12-22: pi and mini-swe-agent, 8 of 8 each, no GPU faults.
+- 2026-12-22: B-Line pack, 7 of 8, no GPU faults.
