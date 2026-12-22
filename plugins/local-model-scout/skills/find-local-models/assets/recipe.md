@@ -1,43 +1,91 @@
 # <Model> on <hardware>
 
-**Status:** untested | failed | working
-**Date:** <when this setup was last changed or run>
+**Status:** lead | untested | working | failed
+**Last changed:** <date>
+**In one line:** <checkpoint> on <engine>, <N> sessions of <N>K, <KV quant>, <drafter>, <N> of <N> GB, <N> tok/s
 
-## Checkpoint
-<repo, branch, and the exact revision used. Size. Newest revision seen, and when.>
+<Fill in every row. Say where each value came from: a link, "we measured", or "we calculated" with the sum. If you looked and it isn't published, write "not published". If the engine decides, write "engine default" and what the default is.>
 
-## Pieces
-<One line each: repo and branch, exact commit used, what it adds. Newest commit seen, and when.>
+## Model
+| | Value | From |
+|---|---|---|
+| Checkpoint | <repo and exact revision> | |
+| Size and shape | <parameters, active parameters, dense or MoE> | |
+| Weight format | <quant, bits, who made it> | |
+| Download size | | |
+| Drafter | <repo and revision, or built in, or none> | |
+| Drafter type and length | <MTP, DFlash, ...; tokens drafted> | |
+| Other files | <vision, embedding tables, chat template> | |
+| License | | |
 
-## Build
-<Commands, from a clean machine.>
+## Engine
+| | Value | From |
+|---|---|---|
+| Engine and version | <repo, exact commit or image digest, date> | |
+| Patches | <what each adds, or none> | |
+| Driver and system needs | | |
+| Newest version seen | <version, date, what changed> | |
 
-## Serve
-<The author's command, word for word, and a link to the line it's on. How to tell it's ready.>
+## Settings
+| | Value | Flag | From |
+|---|---|---|---|
+| Context per session | | | |
+| Sessions at once | <the limit, and how many full-length ones really fit> | | |
+| KV quant | <per layer type if it differs; the drafter's too> | | |
+| KV space | <GB, and tokens it holds> | | |
+| Saved sessions | <prefix cache on or off; kept in VRAM, RAM or SSD; how much> | | |
+| Prompt chunk size | | | |
+| Split across cards | <how, or one card> | | |
+| Moved off the card | <what sits in RAM or SSD, or nothing> | | |
+| Vision | | | |
+| Tool and reasoning parsers | | | |
+| Sampling | <temperature, top-p, top-k, reasoning effort> | | |
+| Every other flag and variable | <each one, and what it does> | | |
 
-## Changes
-<Anything we had to change, and why. "None" is the best answer.>
+## Memory
+| | Per card | From |
+|---|---|---|
+| Weights | | |
+| Drafter | | |
+| KV | | |
+| Everything else | | |
+| **Total expected** | **<N> of <N> GB** | |
+| Total we measured | | |
+| System RAM | | |
+| Disk | | |
 
-## Check it
-<One request, and what a good answer looks like.>
+## Commands
+<Install, start, check it's ready, stop. The author's own, word for word, with a link to the line. If a script hides the real command, put the full command it runs here too.>
 
-## Speed and size
-<What we measured next to what the author measured. Card memory used.>
+**We changed:** <what and why, or nothing>
+
+## Speed
+| | Author | Ours |
+|---|---|---|
+| Hardware and power limit | | |
+| Reading a new prompt: 4K, 32K, 128K, 256K | <tok/s and seconds> | |
+| Writing, one session | <tok/s; what kind of text, what sampling> | |
+| Writing, all sessions busy | <each and total> | |
+| Coming back to a saved session | <seconds> | |
+| Start-up | | |
 
 ## Harness
-<A public one, run as shipped. Name, version, and what it covered.>
+| | Value |
+|---|---|
+| Coding agent it runs with | <name, version, settings that matter> |
+| Test harness | <public one: name, version, tasks, how many at once> |
+| Command | |
+| Result | <score, time, failures and why> |
+| Long-context check | |
+| The author's own tests | |
 
-## What we ran
-<Newest first. Date, what was tried, what happened. Add the line before starting, then finish it.>
+## What's missing
+<What isn't known yet and how to find out.>
 
 ## Problems and fixes
-<What broke, and what fixed it. Leave in the things that didn't work.>
 
-## Why this model
-<What it's good for. Benchmarks with who ran them, the date, and a link.>
-
-## Other routes
-<One line each: why not this one, and what would change that.>
+## Why this one
+<Benchmarks with who ran them, date and link. Then one line for each other route: why not, and what would change that.>
 
 ## History
-<Dated lines, only ever added to. What changed upstream, and whether it matters here.>
+<Dated lines, only ever added to.>

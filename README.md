@@ -7,6 +7,7 @@ Give it a machine. It looks at what's been tried there, finds newer models and t
 ## Recipes
 
 - [2x Intel Arc Pro B70](recipes/2x-arc-pro-b70/README.md)
+- [RTX 5090](recipes/rtx-5090/README.md)
 
 ## Use it
 
