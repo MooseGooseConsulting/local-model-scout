@@ -27,6 +27,14 @@ hf download RadixArk/Qwen4-35B-A3B-Dflash2 --revision 162f0a55c9d0649a91eaf7d451
 ```
 
 ## Serve
+Run `xe-serve doctor --model <folder>` first. It checks the machine and prints the command to use. On this machine, v0.18.0 printed:
+
+```bash
+xe-serve serve --model <model-dir> --tp 2 --tp-collective-dtype int8 --max-concurrent 4 --mtp-k 3 --max-seq 1048576
+```
+
+We haven't run that one yet. What we ran instead was our own mix:
+
 Uses both cards. Stop anything else on them first. `$CACHE` is an empty folder on a fast SSD with 100 GB free, owned by you.
 
 ```bash

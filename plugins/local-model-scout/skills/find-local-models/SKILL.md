@@ -9,8 +9,6 @@ description: Finds newer, better or faster models for hardware someone owns, fin
 
 People who build engines for a card publish the command that works best on it. That command is the answer. Your job is to find the right one for the best current model, run it, and write down how it went. Don't design your own setup, combine flags from different places, or tune.
 
-**Read the engine's manual from the top before you launch anything, and do its first step.** Many have a command that inspects the machine and prints the right launch line for it, like `xe-serve doctor`. Use what it prints.
-
 Change something only when the published command won't start or doesn't do what the machine is for. Make the smallest change that fixes that, and write down what and why.
 
 The recipes live in a git repo, not in this skill's folder. If you're already in a checkout of `local-model-scout`, use it. Otherwise clone `https://github.com/MooseGooseConsulting/local-model-scout` and work there. The repo is public, so it doesn't say how to reach anyone's machine. Get that from the person asking, or their own notes.

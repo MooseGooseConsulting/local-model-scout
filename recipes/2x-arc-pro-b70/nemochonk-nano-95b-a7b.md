@@ -20,8 +20,14 @@ xe-serve serve --model ~/models/NemoChonk.2026.Nano.95BA7B.MXFP4-MiSTRAL \
   --tp 2 --mtp-k 3 --max-seq 262144 --port 8000
 ```
 
+Run `xe-serve doctor --model <folder>` first. It checks the machine and prints the command to use. On this machine, v0.18.0 printed:
+
+```bash
+xe-serve serve --model <model-dir> --tp 2 --mtp-k 3 --max-seq 262144
+```
+
 ## Changes
-None.
+None to the settings. We added an address and a model name.
 
 ## Speed and size
 The author measured, on two B70s: 163 to 172 tok/s, reading prompts at 6,791 tok/s at 4K tokens down to 1,912 at 256K, and 26.2 GiB used on each card. Ours: not measured yet.
