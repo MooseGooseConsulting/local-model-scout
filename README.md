@@ -13,7 +13,7 @@ As of 2026-12-21, for coding agents with two or more sessions of 256K tokens. Ea
 | [RTX 5090](recipes/rtx-5090/README.md) | Muse Glimmer 1.5 30B | NVFP4 | DFlash-2 | vLLM, patched | 4-bit | 4 | 30.1 of 31.8 GiB | 256 to 296 tok/s on code | untested |
 | [RTX 3090](recipes/1x-rtx-3090/README.md) | Qwen4-35B-A3B | NVFP4 and int8 | MTP | HyperQwen | FP8, in system RAM | 2 | 23.0 of 24 GiB | 234 tok/s after 300K | untested |
 | [Strix Halo, 64 GB](recipes/strix-halo-64gb/README.md) | Swift Qwen4-35B-A3B | Q4_K_XL | MTP | Gufo | 16-bit | 2 | up to 58 of 64 GB as published | 34.5 tok/s each, four busy | untested |
-| [2x Arc Pro B70](recipes/2x-arc-pro-b70/README.md) | Qwen4-35B-A3B | EXL3 4.17-bit | DFlash-2 | xe-serve | 8-bit | 8 | at most 24.3 of 30.3 GiB per card | 131 tok/s each, four busy | **ran here:** 7 of 8 terminal tasks |
+| [2x Arc Pro B70](recipes/2x-arc-pro-b70/README.md) | Qwen4-35B-A3B | EXL3 4.17-bit | DFlash-2 | xe-serve, one server per card | 8-bit | about 4 per card (worked out) | 30.3 of 30.3 GiB per card | 131 tok/s, two busy per card | **ran here:** 7 of 8 terminal tasks |
 | | Mistral 5 Nano 95B | 4-bit | MTP | xe-serve | engine default | 1 | 27.5 of 30.3 GiB per card | 71 tok/s | **ran here:** 8 of 8, but one request at a time |
 
 ## Use it
