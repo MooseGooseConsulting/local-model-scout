@@ -21,7 +21,7 @@ It has never been run here exactly as published.
 | Checkpoint | `SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw`, `c7150aa81672e161e6a2af3f5652d74a8b8b7b7e`. About 19 GiB without its copy of the lookup table | ran here |
 | Original model | [`ukisai/Swift-Qwen4-35B-A3B`](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B), Apache-2.0 | model card |
 | Lookup table | `SergiioB/Qwen4-35B-A3B-PLE` `7bccf985`, `ngram_int8_row128.bin`. The checkpoint's own table is byte-for-byte the one Qwen4 ships | file hashes |
-| Drafter | `nxtlvltech/DBlaze-FT-Qwen4-35B-A3B` in the main command; `RadixArk/Qwen4-35B-A3B-Dflash2` `162f0a55` in the four-session one | ran here |
+| Drafter | `nxtlvltech/DBlaze-FT-Qwen4-35B-A3B` in the main command, the same file the publisher's script checks for; `RadixArk/Qwen4-35B-A3B-Dflash2` `162f0a55` in the four-session one | ran here |
 | Engine | `ghcr.io/sergiiob/xe-serve:v0.18.0`, `sha256:472c2b59bafd36fada6afb4c3f674bb00265adc7031ccd06875957eba393d7a0` | ran here |
 
 ## Commands
@@ -63,7 +63,7 @@ done
 ## Results
 Ran here 2026-12-22, a server on each card.
 
-| | Publisher's setup | Our mix | Stock Qwen4 on its own command |
+| | Publisher's script, with our changes | Our mix | Stock Qwen4 on its own command |
 |---|---|---|---|
 | Terminal-Bench 2.0, 8 tasks, two at a time per card | 8 of 8 | 8 of 8, 8 of 8 | 7 of 8, 7 of 8 |
 | Writing, per request on those tasks | 149 tok/s | 153, 130 tok/s | 131, 127 tok/s |
@@ -83,8 +83,8 @@ The first three rows and the two Qwen4 rows are on our mix. Same 8 tasks, two at
 | terminus-2 (above) | 8 of 8, 8 of 8 | 196K, 226K | about 70% | 153, 130 tok/s |
 | [pi](https://github.com/badlogic/pi-mono) | 8 of 8 | 149K | 97% | 138 tok/s |
 | mini-swe-agent | 8 of 8 | 130K | 98% | 147 tok/s |
-| OpenHands SDK, publisher's settings | 6 of 8 | 191K | 99% | 175 tok/s |
-| Qwen Code, publisher's settings | 6 of 7 | 200K | 94% | 110 tok/s |
+| OpenHands SDK, publisher's script with our changes | 6 of 8 | 191K | 99% | 175 tok/s |
+| Qwen Code, publisher's script with our changes | 6 of 7 | 200K | 94% | 110 tok/s |
 | pi, on stock Qwen4 | 7 of 8 | see the Qwen4 page | | |
 | mini-swe-agent, on stock Qwen4 | 8 of 8 | see the Qwen4 page | | |
 
@@ -95,7 +95,7 @@ Every agent connected and finished tasks. OpenHands failed `regex-log` and `over
 The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents inside the task containers can reach it without giving them the machine's own network.
 
 ## Long tasks: DeepSWE 1.1
-**On our mix, not the publisher's setup.** Real changes to real repos, graded by tests, on the two per-card servers, two tasks at a time per card. [DeepSWE 1.1](https://huggingface.co/datasets/datacurve/deep-swe) through Harbor 0.28.0 with [opencode](https://github.com/sst/opencode) v2 (window set to 262,144, replies to 65,536). Eight tasks drawn at random (seed 1222): `opa-template-string-reconstruction`, `kombu-virtual-queue-dead-lettering`, `oxvg-structural-selector-preservation`, `abs-stepped-slices`, `mnamer-daemon-watch-lifecycle`, `query-persist-restored-query-state`, `sqlite-utils-safe-import-checkpoints`, `helm-unified-manifest-stream`. Ran here 2026-12-22:
+**On our mix, not the publisher's script.** Real changes to real repos, graded by tests, on the two per-card servers, two tasks at a time per card. [DeepSWE 1.1](https://huggingface.co/datasets/datacurve/deep-swe) through Harbor 0.28.0 with [opencode](https://github.com/sst/opencode) v2 (window set to 262,144, replies to 65,536). Eight tasks drawn at random (seed 1222): `opa-template-string-reconstruction`, `kombu-virtual-queue-dead-lettering`, `oxvg-structural-selector-preservation`, `abs-stepped-slices`, `mnamer-daemon-watch-lifecycle`, `query-persist-restored-query-state`, `sqlite-utils-safe-import-checkpoints`, `helm-unified-manifest-stream`. Ran here 2026-12-22:
 
 | | Swift | Stock Qwen4 |
 |---|---|---|
@@ -108,7 +108,7 @@ The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents in
 | Input reused from the cache | 98% | 98% |
 | Writing, per request, two busy per card | 125 tok/s | 116 tok/s |
 
-On these seven tasks Swift wrote 43% less than Qwen4 and took about 40% less time. One try each, and not yet repeated on the publisher's setup. Swift's `helm` run was redone alone on a card, after a clash while building a test image stopped the first one.
+On these seven tasks Swift wrote 43% less than Qwen4 and took about 40% less time. One try each, and not yet repeated on the publisher's script. Swift's `helm` run was redone alone on a card, after a clash while building a test image stopped the first one.
 
 The server has to listen where the task containers can reach it (`--host` on Docker's bridge address) and Harbor needs `--allow-agent-host` for it, because these tasks have no network. Harbor also needs Docker's buildx for its network-control image.
 
@@ -131,7 +131,7 @@ It writes faster than the xe-serve copy. One run each, so that says nothing abou
 ## What's missing
 - A run of the publisher's script with nothing changed, on the current engine.
 - A second B-Line run.
-- Long tasks on the publisher's setup.
+- Long tasks on the publisher's script.
 
 ## History
 - 2026-12-22: first run. 8 of 8 tasks, no GPU faults.
@@ -139,6 +139,6 @@ It writes faster than the xe-serve copy. One run each, so that says nothing abou
 - 2026-12-22: pi and mini-swe-agent, 8 of 8 each, no GPU faults.
 - 2026-12-22: B-Line pack, 7 of 8, no GPU faults.
 - 2026-12-22: DeepSWE 1.1, 7 of 8 against stock Qwen4's 6 of 7, contexts to 223K, no GPU faults.
-- 2026-12-22: OpenHands SDK 6 of 8 and Qwen Code 6 of 7, on the publisher's setup, no GPU faults.
-- 2026-12-22: ran the publisher's own setup, 8 of 8. Now the main command: same results, less memory, and published for this model on this card.
+- 2026-12-22: OpenHands SDK 6 of 8 and Qwen Code 6 of 7, on the publisher's script with our changes, no GPU faults.
+- 2026-12-22: ran the publisher's script with the changes listed at the top, 8 of 8. Now the main command: less memory, and published for this model on this card.
 - 2026-12-22: corrected this page. It had said 8 of 8 on every run, which the OpenHands, Qwen Code and B-Line runs contradict, and it hadn't said which results came from our own mix.

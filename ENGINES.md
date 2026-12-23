@@ -1,10 +1,10 @@
 # Engines
 
-The 58 engines we know about, what each is for, and whether anyone is still working on it. Start here when you need something to run a model on, then look for its launch script for your hardware.
+59 engines, what each is for, and whether anyone is still working on it. Start here when you need something to run a model on, then look for its launch script for your hardware.
 
 **Checked:** 2026-12-22. **Activity** counts changes to the main branch over the last 30 days: *very active* is 100 or more, *active* is 10 to 99, *slow* is 1 to 9, *quiet* is none. It shows that people are working on it, not that it's good. The date is the newest release, previews included.
 
-The descriptions come mostly from each project's own page. Where we've run one, it says so.
+About half were already in our notes. The rest came from a search on the same day, and all we've read is how they describe themselves. Where we've run one, it says so.
 
 ## General engines
 
@@ -58,6 +58,7 @@ These run on most hardware and get new models first. An engine built for your ch
 | [Gufo](https://github.com/gufo-org/gufo) | Strix Halo and other Ryzen AI | 1.7K | Very active, released Dec 20 | One program for text, speech and images on Ryzen AI. [Swift on Strix Halo](recipes/strix-halo-64gb/swift-qwen4-35b-a3b.md) uses it. |
 | [hipfire](https://github.com/warpfront/hipfire) | Radeon | 885 | Active, released Nov 25 | Rust engine tuned for Radeon cards. |
 | [Radiance](https://codeberg.org/StillDeadcode/radiance) | AMD GPU, x86 CPU | 253 | Updated Dec 22 | Serves text, vision, speech and image models from one process. Hosted on Codeberg, so its stars don't compare. |
+| [Loom](https://github.com/ROCm/hrx-system) | Ryzen AI and AMD GPUs, CPU | 239 | Very active, released Nov 21 | AMD's small compiler, runtime and server. [Ciru's Qwen4 build](recipes/strix-halo-64gb/README.md) for Strix Halo runs on it. |
 | [Ocak](https://github.com/Mechres/ocak) | Consumer Radeon | 125 | Very active, released Dec 22 | Rust and Vulkan, for models bigger than the card. |
 | [Saber](https://github.com/GGZ14/saber-engine) | Radeon AI PRO R9700 | 106 | Active, released Dec 18 | Rust engine for one card. |
 

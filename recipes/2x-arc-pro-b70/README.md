@@ -12,8 +12,8 @@ For quick decisions rather than coding, see [d3 27B](d3-27b-decision.md).
 | | Glimmer 1.5 30B | Nano 95B | Swift Qwen4-35B |
 |---|---|---|---|
 | **Published scores** | | | |
-| Artificial Analysis index v5.1 | 31.0 | 33.3 | 23.9 for plain Qwen4 |
-| Terminal-Bench 4.1 | 34.8% | 32.8% | 21.2% for plain Qwen4 |
+| Artificial Analysis index v5.1 | [31.0](https://artificialanalysis.ai/models/muse-glimmer-1-5) | [33.3](https://artificialanalysis.ai/models/mistral-5-0-nano) | [23.9](https://artificialanalysis.ai/models/qwen4-35b-a3b) for plain Qwen4 |
+| Terminal-Bench 4.1, run by Artificial Analysis | 34.8% | 32.8% | 21.2% for plain Qwen4 |
 | **Setup** | | | |
 | Weights | Meta INT4 | MXFP4 and Q8 | EXL3 4.17-bit |
 | KV | 4-bit | 4-bit | 8-bit |

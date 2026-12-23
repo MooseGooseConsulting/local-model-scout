@@ -118,7 +118,7 @@ xe-serve serve --model ~/models/Muse-Glimmer-1.5-30B-INT4 \
 
 ## Why this model
 - Artificial Analysis Intelligence Index v5.1: 31 (xhigh), read 2026-12-19. https://isdept.ai/insights/open-weight-models/
-- Maker's scores: Terminal-Bench 4.1 34.9 against 21.2 for Qwen4-35B-A3B. https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+- Maker's own run: Terminal-Bench 4.1 34.9 (Artificial Analysis got 34.8) against 21.2 for Qwen4-35B-A3B. https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
 
 ## Other routes
 - **Same engine split over both cards** (`--tp 2 --max-seq 1048576`, what `doctor` prints): one request at a time. Ran here on 2026-12-21: read 253K tokens at 1,043 tok/s and wrote at 32 tok/s, so one agent alone is quicker this way.
