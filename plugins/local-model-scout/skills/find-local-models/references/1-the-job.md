@@ -20,7 +20,7 @@ Everything later is judged against this, so get it from this machine and this pe
 
 If nobody can answer, choose the plainest reading of the request and mark it as an assumption.
 
-**What it runs now.** Its exact setup and measured results. This is what a new one has to beat.
+**What it runs now.** Its exact setup and measured results. This is what a new one has to beat. Get it from the machine itself, and from wherever its services are set up. The recipe page may be behind. Check what's already downloaded, and whether someone has already picked or compared models for it.
 
 **The test.** Find a public test people already use for this kind of job, and plan to run it as it ships. It should do real tasks, with inputs about as long as the real ones, and give you quality and speed together. Prompts you made up, answers cut short and sweeps over settings produce numbers that don't tell you how it does the job. If the point is reading long inputs, run it once with the input left out as well: a score that doesn't drop isn't measuring that. If no public test covers part of the job, say that part is untested.
 

@@ -15,3 +15,9 @@ You need the model's config file and the sizes of its weight files.
 **Several cards:** weights and KV are split, but "everything else" repeats on each. **Memory shared with the system:** leave room for the system and whatever else runs there. **Parts kept in system memory or on disk:** do the same sum there, and check how fast the link is, since those parts cross it all the time.
 
 Try the sum on a setup somebody has measured. If you're more than about 10% off, find out why before you rely on it.
+
+## How fast it could write
+
+Writing one token means reading the active weights once, so without a drafter the limit is about memory speed divided by the size of those weights. Real speed is lower. If it's far lower, suspect the setup before the model.
+
+A mixture-of-experts model needs room for all its experts but only reads a few for each token. It takes memory like its full size and writes like its active size.

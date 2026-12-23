@@ -1,7 +1,8 @@
 # 5. Compare
 
 **Make one table.** A row for each option, with what the machine runs now as the first row. The columns are:
-- exact checkpoint and its format
+- exact checkpoint and the precision of its weights
+- precision of the session memory (KV)
 - exact engine
 - memory used, out of what's available
 - **one column for each need from step 1**
@@ -13,6 +14,8 @@ A gap means "not published" or that you haven't finished reading. Say which.
 1. The engine's own planner or check command.
 2. What the author measured for the same settings.
 3. The sum in [memory.md](memory.md).
+
+**Check the format suits the chip.** Each generation of card runs some number formats fast and others slowly or not at all. FP4, for example, only pays off on chips built for it, and mostly in reading speed.
 
 **Check whatever decides it.** Before a number settles the choice, open the test behind it:
 - How long were the inputs, by the model's own count?
