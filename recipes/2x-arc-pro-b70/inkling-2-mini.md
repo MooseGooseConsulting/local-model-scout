@@ -3,6 +3,9 @@
 **Status:** working, but only ever run with one request at a time
 **Date:** 2026-11-30
 
+**Launch script:** [the B70 cookbook's Inkling page](https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook/blob/be47eb9af6/docs/inkling2-mini/INKLING2-MINI-VLLM-XPU.md), 2026-11-24, for one Arc Pro B70.
+**We changed:** how it was built, with the two fixes under Problems. Whether we also changed its settings wasn't recorded.
+
 ## Checkpoint
 `thinkingmachines/Inkling-2-Mini`, branch `main`, revision `ed40e7da625f594fc9c4990f5f66be24873c22d7`. About 20 GB, used as published. Newest seen 2026-12-22: `5703cc202c`, from 2026-12-11. What changed in it hasn't been checked.
 

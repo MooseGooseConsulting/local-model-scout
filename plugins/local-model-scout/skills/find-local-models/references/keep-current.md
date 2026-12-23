@@ -1,14 +1,11 @@
 # Keep recipes current
 
-For each recipe, ask every repo, branch and checkpoint in it: have you moved since the version we last saw? That's quick. Only read the ones that say yes.
+For each recipe, check whether its checkpoint, engine or patches have changed since the version last seen. That's quick, so do it for all of them before reading anything.
 
-For each one that moved:
+For each one that changed:
+1. Read the release notes or merged changes.
+2. Does it matter here? Faster, simpler, fixes a problem you had, or breaks something?
+3. Add a dated line to its history.
+4. If the instructions changed, update them, and mark it as not run since the change. Keep the last version that worked.
 
-1. Find out what changed. Release notes and merged pull requests say more than commit lists.
-2. Does it matter here? Faster, simpler, fixes a problem we hit, or breaks something?
-3. Add a dated line to History, and update the newest version seen.
-4. If it changes the instructions, update them and mark that setup **untested**. Leave the last working one in place.
-
-Nothing moved? Update the date you checked and leave everything else alone.
-
-Then finish with step 7, [Write it down](7-write-it-down.md).
+If nothing changed, update the date you checked and leave the rest alone. Then go to [step 7](7-record-it.md).

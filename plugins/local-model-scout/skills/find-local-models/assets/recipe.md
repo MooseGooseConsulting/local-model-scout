@@ -1,37 +1,65 @@
-# <Model> on <hardware>
+# <Model> on <machine>
 
-**Status:** untested | failed | working
-**Date:** <when this setup was last changed or run>
+**Status:** lead | not run yet | works | works, falls short | failed
+**In one line:** <checkpoint> on <engine>, <weight quant>, <KV quant>, <who it can serve>, <memory>, <speed>
+**Launch script:** <link to the published command or script>, <date it was published>, <who by>, <their hardware>
+**We changed:** <each change and why, or nothing>
 
-## Checkpoint
-<repo, branch, and the exact revision used. Size. Newest revision seen, and when.>
+<Give every value a label or a link. "Not published" is an answer. The rows suit a language model. Delete what doesn't apply and add what this job needs. If the setup uses several models, repeat the first table for each, and say how they connect.>
 
-## Pieces
-<One line each: repo and branch, exact commit used, what it adds. Newest commit seen, and when.>
+## What it is
+| | Value | From |
+|---|---|---|
+| Checkpoint | <repo and revision> | |
+| Format | <quantization, bits, who made it, download size> | |
+| Helper model for speed | <repo and revision, type, how far ahead it guesses, or none> | |
+| Other files | <vision, audio, tables, chat template> | |
+| Engine | <repo and commit, or image and digest> | |
+| Patches | <what each one does, or none> | |
+| Needs | <driver, system, tools> | |
+| Licenses | | |
+| Newest version seen | <version and date> | |
 
-## Build
-<Commands, from a clean machine.>
+## Settings
+| | Value | Flag | From |
+|---|---|---|---|
+| Longest input | | | |
+| Users at once | <the limit, and how many fit at full length> | | |
+| KV format and size | | | |
+| Reusing earlier input | <off, or where it's kept and how much> | | |
+| Split across cards, or kept off the card | | | |
+| Sampling | | | |
+| Every other flag | <what it does> | | |
 
-## Serve
-<The exact command. How to tell it's ready.>
+## Memory
+| | Card | System | From |
+|---|---|---|---|
+| Weights and helpers | | | |
+| KV | | | |
+| Everything else | | | |
+| **Total, out of what's usable** | | | |
 
-## Check it
-<One request, and what a good answer looks like.>
+## Commands
+<Install, start, check it's ready, stop. The author's, word for word, with a link. If a script hides the real command, show that too.>
 
-## Harness
-<A public one, run as shipped. Name, version, and what it covered.>
+<If the command you ran differs, put it here too. The changes and reasons go at the top.>
 
-## What we ran
-<Newest first. Date, what was tried, what happened. Add the line before starting, then finish it.>
+## Results
+| | Author | Here |
+|---|---|---|
+| Hardware and power limit | | |
+| Test, version and score | | |
+| Reading input, at the lengths this job uses | | |
+| Next turn in a long conversation | | |
+| Writing, one user | | |
+| Writing, as many users as this job has | | |
+| Peak memory | | |
+
+<What the test covered, what failed and why. Any setting the startup log shows was ignored or switched off. The exact test command, and where the raw output is kept.>
 
 ## Problems and fixes
-<What broke, and what fixed it. Leave in the things that didn't work.>
 
-## Why this model
-<What it's good for. Benchmarks with who ran them, the date, and a link.>
-
-## Other routes
-<One line each: why not this one, and what would change that.>
+## What's missing
 
 ## History
-<Dated lines, only ever added to. What changed upstream, and whether it matters here.>
+<Dated lines. Add, don't rewrite.>

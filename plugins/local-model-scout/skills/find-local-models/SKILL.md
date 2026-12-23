@@ -1,35 +1,60 @@
 ---
 name: find-local-models
-description: Finds newer, better or faster models for hardware someone owns, finds the engine that serves each one there, and records how in a shared recipe. Use when asked what to run on a GPU or machine, whether a new model works on it, to find an engine or recipe for a model, to run a search or "scout" pass for a machine, to serve a model from a recipe, or to check whether recipes are out of date.
+description: "Finds which open model to run on hardware someone owns, and the setup somebody already proved there, then runs it, tests it on the real job and records it. Use for questions like \"what should I run on this GPU, Mac or server\", \"will this model run here\", \"what's the fastest way to run X on my card\", \"is there anything better than what I'm running now\", \"scout models for this machine\", \"run this recipe\" or \"are my recipes out of date\". Covers any kind of local model: language, code, vision, speech, embeddings. Not for choosing a hosted API model, for training or fine-tuning, or for writing an inference engine."
 ---
 
 # Find local models
 
-Start from a machine. End with a recipe another agent can use without repeating your search.
+Somebody has usually worked out how to run a good model on hardware like this already. Find their setup, run it the way they wrote it, test it on the real job, and record what happened so the next search starts further ahead.
 
-The recipes live in a git repo, not in this skill's folder. If you're already in a checkout of `local-model-scout`, use it. Otherwise clone `https://github.com/MooseGooseConsulting/local-model-scout` and work there. The repo is public, so it doesn't say how to reach anyone's machine. Get that from the person asking, or their own notes.
+**You're finished when something has run on the machine and been tested, or you've said what stopped it.** Until then, everything you've found is a lead.
 
-## Pick the job
+## Where to start
 
-- **Search for something better:** the steps below.
-- **Serve a model from a recipe:** [references/use-a-recipe.md](references/use-a-recipe.md)
-- **Check whether recipes are out of date:** [references/keep-current.md](references/keep-current.md)
+| You were asked | Start at |
+|---|---|
+| What should this machine run? Is there anything better now? | Step 1 |
+| Will this model run here? What's the best way to run it? | Step 1, then skip to step 4 |
+| Run this recipe | Step 6 |
+| Are the recipes still current? | [keep-current.md](references/keep-current.md) |
 
-## A search pass
+## The steps
 
-Do these in order. Open each file when you reach that step. Each step uses what the last one found, so finish one before starting the next.
+Open each file when you get there. Go in order, because each step uses what the last one found.
 
-1. [Look back](references/1-look-back.md): what is this machine, and what's been tried on it?
-2. [New models](references/2-new-models.md): what's come out?
-3. [Benchmarks](references/3-benchmarks.md): how good are they?
-4. [Shortlist](references/4-shortlist.md): which are worth an engine search, and why?
-5. [Engines](references/5-engines.md): what serves them on this hardware?
-6. [Check the sources](references/6-check-sources.md): is each piece what it claims to be today?
-7. [Write it down](references/7-write-it-down.md): the recipe, the machine page, the pull request.
+| | Question | You leave with |
+|---|---|---|
+| 1. [The job](references/1-the-job.md) | What is this machine, what's it for, and how will you judge a model on it? | A list of needs, and a test |
+| 2. [New models](references/2-new-models.md) | What's come out? | A dated list |
+| 3. [Judge them](references/3-judge-models.md) | Which are good at this job? | Up to three |
+| 4. [Find recipes](references/4-find-recipes.md) | Who already runs these on this hardware? | Repos you've read |
+| 5. [Compare](references/5-compare.md) | Which one meets the needs? | One table, and one to try first |
+| 6. [Run it](references/6-run-it.md) | Does it really work here? | A test result |
+| 7. [Record it](references/7-record-it.md) | What does the next person need to know? | A recipe and an updated machine page |
 
-## Two things that go wrong
+**Ways back:** if nothing in step 5 meets the needs, go back to step 3 for the next model. If step 6 fails and you can't fix it, go back to step 5 for the next option. If you can't reach the machine, skip step 6 and say so at the top of what you hand over.
 
-- **Packing steps together.** One search that asks for new models that fit in 64 GB with good benchmarks and an engine finds none of them well. Search for one thing at a time.
-- **Working from memory.** Models, forks and patches change weekly. If you didn't read it today, look it up.
+## All the way through
 
-Follow leads and debug as you like. When you leave the steps, write down what you found.
+**Ask one thing per search.** A search for new models that fit this card, score well and have a fast engine finds none of them properly.
+
+**Read it yourself.** A search result tells you a repo exists. The settings are usually in its launch scripts and config.
+
+**Judge the whole setup.** Some jobs need several models in a row. Compare complete setups, since the best parts don't always make the best whole.
+
+**Name exact things.** A checkpoint is a repo and a revision. An engine is a repo and a commit or image. "The 4-bit one" can't be run.
+
+**Label every number:**
+
+| Label | Meaning |
+|---|---|
+| ran here | You or a recorded run measured it on this machine |
+| author, same hardware | Whoever published it says so |
+| others, same hardware | Someone independent says so |
+| other hardware | Measured, but not on this |
+| worked out | Your own sum, shown |
+| not published | You looked, and it isn't there |
+
+Only "ran here" earns "run this". Anything else is "try this first".
+
+**Run it as published.** The author has already tried the settings you're about to think of. Change something only when it won't start or can't meet a need, change as little as possible, and write down why.
