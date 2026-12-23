@@ -38,7 +38,7 @@ These run on most hardware and get new models first. An engine built for your ch
 | [ExLlamaV3](https://github.com/turboderp-org/exllamav3) | Consumer NVIDIA | 2.0K | Very active, released Dec 19 | The home of the EXL3 quant format, which several other engines now load. |
 | [1CatRT](https://github.com/1CatAI/1CatRT) | Tesla V100 | 1.8K | Very active, released Dec 18 | Rust engine that keeps the old V100 useful. |
 | [TabbyAPI](https://github.com/theroyallab/tabbyAPI) | Consumer NVIDIA | 1.6K | Active, no releases | The official API server for ExLlama. |
-| [Hyperflare](https://github.com/NVIDIA/hyperflare-inference) | Blackwell GPUs, DGX Spark | 1.1K | Very active, released Dec 22 | NVIDIA's local server for long conversations and coding agents. We've run DeepSeek V4.1 Flash and Mistral 5 Flash on it. [Kimi K3.1 Pro](recipes/4x-rtx-pro-6000-blackwell/kimi-k3.1-pro.md) uses it. |
+| [Hyperflare](https://github.com/NVIDIA/hyperflare-inference) | Blackwell GPUs, DGX Spark | 1.1K | Very active, released Dec 22 | NVIDIA's local server for long conversations and coding agents. It serves [DeepSeek V4.1 Flash](recipes/4x-rtx-pro-6000-blackwell/README.md#in-use-here) on our four RTX PRO 6000s. [Kimi K3.1 Pro](recipes/4x-rtx-pro-6000-blackwell/kimi-k3.1-pro.md) uses it. |
 | [seppia](https://github.com/sfumato-ai/seppia) | NVIDIA RTX 30 to 50 | 1.0K | Very active, released Dec 20 | C++ engine with a short model list: Qwen4, Qwen3.6, Glimmer 1.5, Mistral 5 Nano and Inkling 2 Mini. Not free for companies above US$1M in revenue or funding. |
 | [PegaInfer](https://github.com/pegainfer-project/pegainfer) | NVIDIA | 771 | Active, released Aug 26 | Rust engine with separate code for each model. The ready-built download only does Qwen3. |
 | [vLLM-Moet](https://github.com/kacper-daftcode/vLLM-Moet) | Blackwell GPUs | 586 | Very active, released Nov 3 | vLLM with custom kernels for very large models. [DeepSeek V4.1 Flash](recipes/4x-rtx-pro-6000-blackwell/deepseek-v4.1-flash-1214.md) on four RTX PRO 6000s uses it. |
@@ -82,7 +82,7 @@ Most of these are built on MLX, Apple's array library.
 
 | Engine | Runs on | Stars | Activity | What it is |
 |---|---|---|---|---|
-| [oMLX](https://github.com/jundot/omlx) | Apple | 26.1K | Very active, released Dec 21 | The best-known Mac server. Started from vllm-mlx and uses mlx-lm. Handles several requests at once and saves sessions to SSD. We've run GLM-5.3-Flash on it. |
+| [oMLX](https://github.com/jundot/omlx) | Apple | 26.1K | Very active, released Dec 21 | The best-known Mac server. Started from vllm-mlx and uses mlx-lm. Handles several requests at once and saves sessions to SSD. We've run GLM-5.3-Flash and Mistral 5 Flash on it. |
 | [mlx-lm](https://github.com/ml-explore/mlx-lm) | Apple | 8.1K | Active, released Oct 16 | Apple's own way to run and serve models on [MLX](https://github.com/ml-explore/mlx). Many of the others build on it. |
 | [Splash](https://github.com/incoai/splash) | Apple | 4.8K | Very active, released Dec 21 | C++ and Metal, built around fast drafting. We've run Qwen3.8-27B on it. |
 | [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) | Apple | 4.3K | Very active, released Dec 21 | An MLX server focused on reliable tool calls for coding agents. |
@@ -95,7 +95,7 @@ Most of these are built on MLX, Apple's array library.
 | [Kapitsa](https://github.com/nace-ai/kapitsa) | Apple | 1.1K | Active, released Dec 7 | Tuned for Qwen and Nemotron. Can use several Macs. |
 | [vMLX](https://github.com/jjang-ai/vmlx) | Apple | 944 | Very active, released Dec 22 | MLX server and Mac app with its own weight formats. Publishes speeds for a 256 GB M5 Ultra. |
 | [SwiftLM](https://github.com/SharpAI/SwiftLM) | Apple | 814 | Very active, released Dec 21 | Native Swift server that streams large models from SSD. |
-| [Sushi](https://github.com/beamivalice/sushi) | Apple | 750 | Very active, released Dec 21 | Fork of mlx-serve for very low-bit copies of large models. We've run DeepSeek V4.1 Flash on it. |
+| [Sushi](https://github.com/beamivalice/sushi) | Apple | 750 | Very active, released Dec 21 | Fork of mlx-serve for very low-bit copies of large models. It serves [Mistral 5 Flash](recipes/mac-studio-m5-ultra-256gb/mistral-5-flash.md) on our Mac Studio. |
 | [mlxcel](https://github.com/lablup/mlxcel) | Apple, NVIDIA, AMD | 512 | Very active, released Dec 13 | Rust server that loads MLX weights as they are and accepts llama-server settings. |
 | [PMetal](https://github.com/Epistates/pmetal) | Apple | 349 | Very active, released Dec 16 | Rust framework for training as well as serving. |
 | [nanoattention](https://github.com/justrach/nanoattention) | Apple | 334 | Very active, released Dec 19 | Zig and Metal. Text, images and speech from one program. |

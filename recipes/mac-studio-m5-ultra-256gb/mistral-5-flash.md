@@ -1,66 +1,65 @@
 # Mistral 5 Flash on a 256 GB Mac Studio (M5 Ultra)
 
-**Status:** untested
+**Status:** in use here since 2026-12-22, on trial
 **Last changed:** 2026-12-23
-**Launch script:** [oMLX's README](https://github.com/jundot/omlx#readme), read 2026-12-23. The weights and measurements are from [oMLX #6626](https://github.com/jundot/omlx/pull/6626), merged 2026-12-21, on a 256 GB M5 Ultra.
-**In one line:** NemoChonk-Flash-422B oQ4e on oMLX, MTP drafting, 197 GiB loaded, writes 62 tok/s and reads 1,843 tok/s with one request
+**Launch script:** [Sushi's README](https://github.com/beamivalice/sushi#readme), for Sushi 1.11.2, 2026-12-21, by the engine's author. The [weights](https://huggingface.co/beamster/NemoChonk-Flash-422B-A24B-Preview-Sushi) are the ones it recommends for a 256 GB Mac.
+**In one line:** NemoChonk-Flash-422B, 4-bit experts, on Sushi 1.11.2, 8-bit KV, four requests at a time with 262K of context, wrote 67 to 71 tok/s here with one request
 
 ## Run it
+As published:
 ```bash
-brew tap jundot/omlx https://github.com/jundot/omlx
-brew install jundot/omlx/omlx --with-custom-kernel   # needs full Xcode; the Mac app is the other way to install
-
-hf download mlx-community/NemoChonk-Flash-422B-A24B-Preview-oQ4e-mtp \
-  --revision c01ffa8780a21de45346f751bc9891bbb5cd7842 \
-  --local-dir ~/models/NemoChonk-Flash-422B-A24B-Preview-oQ4e-mtp
-
-omlx serve --model-dir ~/models
+sushi pull nemochonk-flash
+sushi serve --model <pack> --host 0.0.0.0 --api-key-env SUSHI_KEY
 ```
-It serves an OpenAI-style API at `http://localhost:8000/v1`.
+What runs here, without the parts that are only about our network:
+```bash
+sudo sysctl iogpu.wired_limit_mb=229376
 
-**Changes from the published command:** none.
+sushi serve --model ~/models/NemoChonk-Flash-422B-A24B-Preview-Sushi \
+  --ctx-size 262144 --max-concurrent 4 --max-tokens 65536 --timeout 1800 --no-vision \
+  --kv-quant 8 --prefix-cache-disk 64GB --prefix-cache-mem off \
+  --wired on --idle-evict-secs 300 --no-update-check
+```
 
-**Check that it worked:** the log should say `Compacted exact-zero MXFP4 experts in 12 layers`. Without that line it's using about 227 GiB, not 197.
+**What we changed, and why:**
+- **Four requests at a time, 262K of context:** the default is one request with 1M. This is for several agents at once. Four full sessions haven't been tested.
+- **8-bit KV, written out:** it's already the default.
+- **Images off:** saves memory.
+- **Saved sessions on SSD, none in RAM:** leaves the memory for the model.
+- **Unloads after 5 idle minutes:** other jobs need the memory. The next request waits about 25 seconds.
 
-## Model
-| | Value | From |
+## Precision
+| | Sushi (in use) | oMLX (fallback) |
 |---|---|---|
-| Checkpoint | `mlx-community/NemoChonk-Flash-422B-A24B-Preview-oQ4e-mtp`, revision `c01ffa8780a21de45346f751bc9891bbb5cd7842` | #6626 |
-| Weight quant | experts in the maker's MXFP4, other layers 8-bit, small parts BF16. 4.46 bits on average | model card |
-| Download size | 242.9 GB (226.2 GiB) | model card |
-| Drafter | the model's own MTP head, included, up to 3 tokens | #6626 |
-| License | Mistral 5 Ecosystem Open-Weight License. [One guide's reading](https://llmcheck.net/blog/mistral-5-nano-flash-mac/): companies above US$1B in revenue and anyone selling it as a hosted service need a separate license | model card |
+| Experts, over 90% of the model | MXFP4, the maker's own 4-bit | MXFP4 |
+| Rest of the model | about 6-bit | mostly 8-bit |
+| Input and output layers | 8-bit | 8-bit |
+| KV | 8-bit | 16-bit |
+| Size on disk | 180 GiB | 226 GiB |
 
-## Engine and settings
-| | Value | From |
+Sushi's author calls its copy practically lossless: it picks the same next token as the original 98% of the time. That's the author's own test.
+
+## Measured here
+2026-12-22, one short run each, one request at a time. The answers weren't checked.
+
+| | Sushi 1.11.2 | oMLX 0.8.8 |
 |---|---|---|
-| Engine | oMLX 0.8.8 or newer. 0.8.9 came out 2026-12-23 and also stops sessions with many images from running out of memory | release notes |
-| Context | up to 1M tokens | config.json |
-| KV quant | 16-bit unless you choose otherwise. We didn't find a published setting for this model | not confirmed |
-| Requests at once | 8 by default | oMLX README |
-| Sampling | temperature 1.0, top-p 1.0, min-p 0.005 | [ady0402's card](https://huggingface.co/ady0402/NemoChonk-Flash-422B-A24B-Preview-Uncensored-oQ3e-mtp), citing Mistral |
+| Writing, prompts of 14K to 86K | 67 to 71 tok/s | 52 to 53 tok/s |
+| First token at 14K | 7.0 s | 7.9 s |
+| First token at 48K | 24.1 s | 26.8 s |
+| First token at 86K | 45.0 s | 49.5 s |
+| Peak memory, whole Mac | 211 GB | 225 GB |
 
-## Memory
-| | GiB | From |
-|---|---|---|
-| Loaded and idle | 197 | #6626 |
-| Peak, up to two requests of 4K in and 2K out | 206 | #6626 |
-| One full 256K session, 16-bit KV | about 3, plus the model's search index | our sum: 12 layers x 512 values x 2 bytes x 262,144 |
-| What macOS allows the GPU by default | about 222 | 13% held back |
+Not like for like: Sushi's KV and some of its weights are smaller, so part of its lead may come from that.
 
-By that sum, two full 256K sessions should fit without raising the limit. Nobody has published that test. If it's tight, the oQ3e author raises the limit with `sudo sysctl iogpu.wired_limit_mb=221184` (216 GiB, resets on reboot). That's lower than the default we worked out, so check what the Mac reports before changing it.
+## The fallback
+oMLX 0.8.8 with [`mlx-community/NemoChonk-Flash-422B-A24B-Preview-oQ4e-mtp`](https://huggingface.co/mlx-community/NemoChonk-Flash-422B-A24B-Preview-oQ4e-mtp), already on the machine. Drafting up to 3 tokens, 262K context, temperature 1.0, top-p 1.0, min-p 0.005.
+```bash
+sudo sysctl iogpu.wired_limit_mb=249036
+omlx serve --model-dir ~/models --memory-guard aggressive --max-concurrent-requests 4 \
+  --paged-ssd-cache-max-size 100GB --hot-cache-max-size 0
+```
 
-## Speed
-All from #6626, with 4,096 tokens in and 2,048 out.
-
-| | One request | Two at once |
-|---|---|---|
-| Reading | 1,843 tok/s | 1,364 tok/s together |
-| Writing | 62 tok/s | 60 tok/s together, 30 each |
-| First token | 2.2 s | 2.8 s and 6.0 s |
-
-One run each. Without the memory change it wrote 52 to 54 tok/s, but the author says not to read that as a speedup. Two agents at once share the same speed, so each one gets about half.
-
-## Not checked yet
-- Nothing has run on our Mac.
-- A long agent session. The longest prompt in the published test was 32K.
+## Good to know
+- Thinking can't be turned off. Sushi takes `low`, `high` or `max`, and refuses `none`.
+- License: Mistral 5 Ecosystem Open-Weight License. [One guide's reading](https://llmcheck.net/blog/mistral-5-nano-flash-mac/): companies above US$1B in revenue and anyone selling it as a hosted service need a separate license.

@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash-1214 on 4x RTX PRO 6000 Blackwell
 
-**Status:** untested
+**Status:** untested. The same model is [in use here on Flare](README.md#in-use-here) instead
 **Last changed:** 2026-12-21
 **Launch script:** [vLLM-Moet's recipe for four RTX PRO 6000s](https://github.com/kacper-daftcode/vLLM-Moet/blob/55975e2edd33f2fbf87be9ce2b646dca0e86151a/recipes/deepseek-v41-4xpro6000.md), 2026-12-14, by the engine's author.
 **We changed:** nothing yet. It hasn't run here.

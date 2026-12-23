@@ -9,14 +9,14 @@ As of 2026-12-23, for coding agents with two or more sessions of 256K tokens. Ea
 
 | Machine | Run | Weight quant | Drafter | Engine | KV quant | Full 256K sessions | Memory | Writes | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| [4x RTX PRO 6000](recipes/4x-rtx-pro-6000-blackwell/README.md) | DeepSeek V4.1 Flash, 763B | maker's 4/8-bit | DSpark | vLLM-Moet | 4-bit | 8 (room for 24) | 89.9 of 95.6 GiB per card, 253 GiB RAM | 859 tok/s | untested |
+| [4x RTX PRO 6000](recipes/4x-rtx-pro-6000-blackwell/README.md) | DeepSeek V4.1 Flash, 763B | MXFP4 and FP8 | DSpark | Hyperflare | FP4 and FP8, the maker's own | limit 64, not tested full | cards full, lookup table in RAM | 567 tok/s alone, 220 each with 8, 149 each with 16 | **in use** |
 | [RTX 5090](recipes/rtx-5090/README.md) | Muse Glimmer 1.5 30B | NVFP4 | DFlash-2 | vLLM, patched | 4-bit | 4 | 30.1 of 31.8 GiB | 256 to 296 tok/s on code | untested |
 | [RTX 3090](recipes/1x-rtx-3090/README.md) | Qwen4-35B-A3B | NVFP4 and int8 | MTP | HyperQwen | FP8, in system RAM | 2 | 23.0 of 24 GiB | 234 tok/s after 300K | untested |
 | [Strix Halo, 64 GB](recipes/strix-halo-64gb/README.md) | Swift Qwen4-35B-A3B | Q4_K_XL | MTP | Gufo | 16-bit | 2 | up to 58 of 64 GB as published | 34.5 tok/s each, four busy | untested |
 | [2x Arc Pro B70](recipes/2x-arc-pro-b70/README.md) | Muse Glimmer 1.5 30B | Meta INT4 | DFlash-2 | xe-serve, one server per card | 4-bit | 1 per card | 19.5 of 30.3 GiB per card | 45 to 54 tok/s | **ran here** |
 | | Mistral 5 Nano 95B | MXFP4 and Q8 | DBlaze V2 | B-Line, one server on both cards | 4-bit | 4 slots; two over 200K ran at once | 30.7 GiB per card, full | 113 tok/s, two busy; 19 with four long tasks | **ran here** |
 | | Swift Qwen4-35B-A3B | EXL3 4.17-bit | DBlaze-FT | xe-serve, one server per card | 8-bit | 2 per card | 25.1 of 30.3 GiB per card | 149 tok/s | **ran here** |
-| [Mac Studio, M5 Ultra, 256 GB](recipes/mac-studio-m5-ultra-256gb/README.md) | Mistral 5 Flash, 422B. The only model searched for so far | MXFP4 and 8-bit | MTP | oMLX | 16-bit, not confirmed | 2 by our sum | 197 GiB loaded, 206 peak | 62 tok/s, one request | untested |
+| [Mac Studio, M5 Ultra, 256 GB](recipes/mac-studio-m5-ultra-256gb/README.md) | Mistral 5 Flash, 422B | MXFP4 and about 6-bit | MTP | Sushi | 8-bit | set for 4, not tested full | 211 GB peak, whole Mac | 67 to 71 tok/s, one request | **in use** |
 
 "Ran here" means it works on this machine. Which model is better comes from published benchmarks, not from our test runs.
 
