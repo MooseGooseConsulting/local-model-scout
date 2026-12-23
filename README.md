@@ -5,7 +5,7 @@ New models come out every week. Whether one runs well on your hardware depends o
 Give it a machine. It looks at what's been tried there, finds newer models and the engines that serve them, and writes a recipe: which weights, which pieces from which repos, how to build it, how to serve it, what was run, and what broke.
 
 ## What to try first, by machine
-As of 2026-12-22, for coding agents with two or more sessions of 256K tokens. Each page has the full side-by-side. Speeds are the authors' own unless it says otherwise.
+As of 2026-12-23, for coding agents with two or more sessions of 256K tokens. Each page has the full side-by-side. Speeds are the authors' own unless it says otherwise.
 
 | Machine | Run | Weight quant | Drafter | Engine | KV quant | Full 256K sessions | Memory | Writes | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -16,6 +16,7 @@ As of 2026-12-22, for coding agents with two or more sessions of 256K tokens. Ea
 | [2x Arc Pro B70](recipes/2x-arc-pro-b70/README.md) | Muse Glimmer 1.5 30B | Meta INT4 | DFlash-2 | xe-serve, one server per card | 4-bit | 1 per card | 19.5 of 30.3 GiB per card | 45 to 54 tok/s | **ran here** |
 | | Mistral 5 Nano 95B | MXFP4 and Q8 | DBlaze V2 | B-Line, one server on both cards | 4-bit | 4 slots; two over 200K ran at once | 30.7 GiB per card, full | 113 tok/s, two busy; 19 with four long tasks | **ran here** |
 | | Swift Qwen4-35B-A3B | EXL3 4.17-bit | DBlaze-FT | xe-serve, one server per card | 8-bit | 2 per card | 25.1 of 30.3 GiB per card | 149 tok/s | **ran here** |
+| [Mac Studio, M5 Ultra, 256 GB](recipes/mac-studio-m5-ultra-256gb/README.md) | Mistral 5 Flash, 422B. The only model searched for so far | MXFP4 and 8-bit | MTP | oMLX | 16-bit, not confirmed | 2 by our sum | 197 GiB loaded, 206 peak | 62 tok/s, one request | untested |
 
 "Ran here" means it works on this machine. Which model is better comes from published benchmarks, not from our test runs.
 

@@ -1,6 +1,6 @@
 # Engines
 
-76 engines, by the hardware they're for. Start here when you need something to run a model on, then look for its launch script for your machine.
+79 engines, by the hardware they're for. Start here when you need something to run a model on, then look for its launch script for your machine.
 
 **What's on it:** every engine we know of that has had a commit in the last month. That's the only test.
 
@@ -86,14 +86,17 @@ Most of these are built on MLX, Apple's array library.
 | [mlx-lm](https://github.com/ml-explore/mlx-lm) | Apple | 8.1K | Active, released Oct 16 | Apple's own way to run and serve models on [MLX](https://github.com/ml-explore/mlx). Many of the others build on it. |
 | [Splash](https://github.com/incoai/splash) | Apple | 4.8K | Very active, released Dec 21 | C++ and Metal, built around fast drafting. We've run Qwen3.8-27B on it. |
 | [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) | Apple | 4.3K | Very active, released Dec 21 | An MLX server focused on reliable tool calls for coding agents. |
+| [uzu](https://github.com/trymirai/uzu) | Apple | 3.7K | Very active, released Dec 21 | Rust engine with its own weight format, made to write fast. Comes with the Mirai app. |
 | [MTPLX](https://github.com/youssofal/MTPLX) | Apple | 3.1K | Very active, released Dec 14 | Built around models' own drafting heads. App and command line. |
 | [mlx-serve](https://github.com/ddalcu/mlx-serve) | Apple | 3.0K | Very active, released Dec 18 | A native server in Zig, no Python, with a Mac app. |
 | [TensorFold](https://github.com/ashhart/TensorFold) | Apple, NVIDIA, AMD | 2.8K | Very active, released Dec 21 | One Zig program that runs kernels directly and loads EXL3. We've run GLM-5.3-Flash on it on a Mac Studio. |
 | [vllm-metal](https://github.com/vllm-project/vllm-metal) | Apple | 2.1K | Very active, released Dec 23 | The vLLM project's plugin for Macs. |
 | [vllm-mlx](https://github.com/waybarrios/vllm-mlx) | Apple | 1.7K | Active, released Dec 20 | The MLX server oMLX started from. |
 | [Kapitsa](https://github.com/nace-ai/kapitsa) | Apple | 1.1K | Active, released Dec 7 | Tuned for Qwen and Nemotron. Can use several Macs. |
+| [vMLX](https://github.com/jjang-ai/vmlx) | Apple | 944 | Very active, released Dec 22 | MLX server and Mac app with its own weight formats. Publishes speeds for a 256 GB M5 Ultra. |
 | [SwiftLM](https://github.com/SharpAI/SwiftLM) | Apple | 814 | Very active, released Dec 21 | Native Swift server that streams large models from SSD. |
 | [Sushi](https://github.com/beamivalice/sushi) | Apple | 750 | Very active, released Dec 21 | Fork of mlx-serve for very low-bit copies of large models. We've run DeepSeek V4.1 Flash on it. |
+| [mlxcel](https://github.com/lablup/mlxcel) | Apple, NVIDIA, AMD | 512 | Very active, released Dec 13 | Rust server that loads MLX weights as they are and accepts llama-server settings. |
 | [PMetal](https://github.com/Epistates/pmetal) | Apple | 349 | Very active, released Dec 16 | Rust framework for training as well as serving. |
 | [nanoattention](https://github.com/justrach/nanoattention) | Apple | 334 | Very active, released Dec 19 | Zig and Metal. Text, images and speech from one program. |
 | [BaseRT](https://github.com/basecompute/baseRT) | Apple, Strix Halo, DGX Spark | 294 | Active, released Dec 22 | Ready-built engine with hand-written kernels. We've run Qwen3.6 on it on a Mac Studio. Its server is a separate project, [Superfluid](https://github.com/basecompute/superfluid). |
@@ -101,6 +104,8 @@ Most of these are built on MLX, Apple's array library.
 | [gmlx](https://github.com/asher/gmlx) | Apple | 58 | Active, released Dec 20 | Runs GGUF files on MLX without converting them. Also fine-tunes. |
 | [Saragossa](https://github.com/azerozero/saragossa) | Apple | 8 | Very active, released Dec 23 | Rust on Metal without MLX. Text and voice. |
 | [Nuemac](https://github.com/TechGuardCoders/nuemac) | Apple | 5 | Active, no releases | For Macs with little memory. Inkling 2 Mini on a 16 GB Mac mini. |
+
+**Closed source:** [Inferencer](https://inferencer.com) is a Mac app with no public repo, so there are no commits to check. Its makers were still [uploading weights](https://huggingface.co/inferencerlabs) on December 22, Mistral 5 Flash among them.
 
 ## Models bigger than your card
 
