@@ -2,7 +2,7 @@
 
 For each model, find who already runs it on this hardware. Expect several answers: engines, forks, converted weights, someone's notes.
 
-**Start with the engine index,** `ENGINES.md` in the recipes repo, if it has one. It lists engines by hardware. Refresh the stars and dates for the ones you look at, and drop any with no commit in the last month. Add a new engine only if it beats one already listed for some model on some machine, and someone besides its author has run it.
+**Start with the engine index,** `ENGINES.md` in the recipes repo, if it has one. It lists engines by hardware. Refresh the stars and dates for the ones you look at, and add any engine you come across. Drop one only when it has gone a month without a commit.
 
 **Then search** by model and hardware together: *a repository for serving <model> on <hardware>*. Also try the chip's code name, its close relatives, the memory size, and the pages and branches where the weights are published. Follow links, since one repo often points to a better one.
 
