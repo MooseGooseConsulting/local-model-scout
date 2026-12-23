@@ -3,6 +3,9 @@
 **Status:** working
 **Date:** 2026-12-22
 
+**Launch script:** [xe-serve's README](https://github.com/SergiioB/xe-serve/blob/v0.18.0/README.md), 2026-12-20, by the engine's author, for one Arc Pro B70.
+**We changed:** `--ngram-residency nvme`, because the lookup table and the saved sessions don't both fit in 30 GB of system memory. We ran it once on each card.
+
 ## Checkpoint
 - `turboderp/Qwen4-35B-A3B-exl3`, branch `4.17bpw_h5_ng8`, revision `daa9b5fc34816312ed38e4e3602c59fc47a597d7`. 17.2 GiB without the bundled n-gram shard. Newest seen 2026-12-22: the same.
 - `SergiioB/Qwen4-35B-A3B-PLE`, branch `main`, revision `7bccf9854a0c670cd7e57d70567c0c19d7538c52`, file `ngram_int8_row128.bin`. 19.4 GiB, read from disk while serving. Newest seen 2026-12-22: the same.
@@ -62,7 +65,7 @@ Ran here 2026-12-22, a server on each card.
 - **A new long prompt:** 189K tokens in about 38 s, 246K in about 51 s.
 - **The next turn of a conversation that long:** 0.1 s. A new question on the same input, sent as a new request: about 1 s.
 - **Memory:** the card fills completely (30.3 GiB). The engine's KV pool is 9.23 GiB. System memory never dropped below 13 GiB free.
-- **Two or more full-length sessions on one card:** not tested. Worked out, the pool holds about four. Sessions that aren't active are saved in 4 GiB of system memory per server, which holds about one full one.
+- **Two or more full-length sessions on one card:** not tested. The command opens four slots, but nobody has shown that four full sessions fit. Sessions that aren't active are saved in 4 GiB of system memory per server, which holds about one full one.
 
 **With other coding agents,** same servers and tasks: mini-swe-agent passed 8 of 8 and pi 7 of 8 (2026-12-22, one try each). The COBOL task that terminus-2 runs out of time on passed with both.
 
@@ -91,7 +94,7 @@ Good at long tool-using work for its size: about 3B of its 35B parameters are ac
 - Artificial Analysis Intelligence Index v5.0.2: 25, read 2026-12-12. https://isdept.ai/insights/open-weight-models/
 
 ## Other routes
-- **One server across both cards, our own mix:** 7 of 8 too, 131 tok/s with four busy, 235K read in about 50 s, and full sessions saved to SSD come back in 3 to 7 s. Better if more than two conversations must survive. Flags: `--tp 2 --tp-collective-dtype int8 --kv-quant int8 --dflash /dflash --dflash-k 7 --max-seq 262144 --max-concurrent 8 --prefix-cache --prefix-cache-nvme-dir /cache --prefix-cache-nvme-gb 100 --ngram-table /ple/ngram_int8_row128.bin --ngram-residency nvme`.
+- **One server across both cards, our own mix, not a published command** (we added the 8-bit KV, among other things)**:** 7 of 8 too, 131 tok/s with four busy, 235K read in about 50 s, and full sessions saved to SSD come back in 3 to 7 s. Better if more than two conversations must survive. Flags: `--tp 2 --tp-collective-dtype int8 --kv-quant int8 --dflash /dflash --dflash-k 7 --max-seq 262144 --max-concurrent 8 --prefix-cache --prefix-cache-nvme-dir /cache --prefix-cache-nvme-gb 100 --ngram-table /ple/ngram_int8_row128.bin --ngram-residency nvme`.
 - **B-Line INT4 on one card:** also works, 4 sessions of 256K, and about twice as fast per request (163 to 214 tok/s). Compare again now that this one has drafting.
 - **B-Line INT8 across both cards:** closer to the original model by its author's numbers. Started once, never finished testing.
 - **XeBit 8.6 on xe-serve:** weights downloaded, never run.

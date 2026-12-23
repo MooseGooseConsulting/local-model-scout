@@ -1,7 +1,9 @@
 # <Model> on <machine>
 
 **Status:** lead | not run yet | works | works, falls short | failed
-**In one line:** <checkpoint> on <engine>, <who it can serve>, <memory>, <speed>
+**In one line:** <checkpoint> on <engine>, <weight quant>, <KV quant>, <who it can serve>, <memory>, <speed>
+**Launch script:** <link to the published command or script>, <date it was published>, <who by>, <their hardware>
+**We changed:** <each change and why, or nothing>
 
 <Give every value a label or a link. "Not published" is an answer. The rows suit a language model. Delete what doesn't apply and add what this job needs. If the setup uses several models, repeat the first table for each, and say how they connect.>
 
@@ -40,7 +42,7 @@
 ## Commands
 <Install, start, check it's ready, stop. The author's, word for word, with a link. If a script hides the real command, show that too.>
 
-**We changed:** <what and why, or nothing>
+<If the command you ran differs, put it here too. The changes and reasons go at the top.>
 
 ## Results
 | | Author | Here |

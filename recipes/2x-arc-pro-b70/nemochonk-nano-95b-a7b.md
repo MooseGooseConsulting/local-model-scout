@@ -1,12 +1,22 @@
 # NemoChonk (Mistral 5 Nano) 95B-A7B on 2x Arc Pro B70
 
-**Status:** works. On B-Line v1.4.4 it serves several agents at once, but with four long coding tasks running it slowed to about 19 tok/s each and solved fewer than [Swift](swift-qwen4-35b-a3b.md). Use Swift on this machine.
+**Status:** works. On B-Line v1.4.4 it serves several agents at once. With four long coding tasks running it slowed to about 19 tok/s each.
+**In one line:** Mistral's 4-bit experts with 8-bit dense layers, 4-bit KV, DBlaze V2 drafter, one server across both cards, 30.7 GiB per card, 113 tok/s each with two agents busy.
 **Date:** 2026-12-22
+
+**Launch script:** [B-Line's Nano guide](https://github.com/nxtlvlyt/b-line/blob/v1.4.4/docs/nemo-gpu-preview.md), 2026-12-22, by the engine's author, for two Arc Pro B70s.
+**We changed:**
+- **`--context 262144`** in place of 131072, for full-length sessions.
+- **`--prefix-cache 1`**, so agents don't re-read the conversation every turn.
+- **`XEN_P2P_MODE=host`**, because these cards have no direct link. The engine won't start without it here.
+- **`--prefix-cache-gib 4`** on the long tasks, because system memory ran low.
+
+The first three also appear in [another two-B70 owner's setup](https://github.com/nxtlvlyt/b-line/issues/72). Theirs was on v1.4.2 and also set `--drafter-depth 5 --drafter-cut 0.05`, which we left out. So this exact mix is ours, and their good results aren't evidence for it.
 
 **License:** Mistral 5 Ecosystem Open-Weight License, not plain MIT. If you or an affiliate run a Model-as-a-Service business, or have over US$1 billion in revenue over 12 months, you need a separate commercial license before any use. Temporary internal testing and evaluation are exempt. https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
 
 ## On B-Line v1.4.4: several agents at once
-The better way to run Nano here. [B-Line's](https://github.com/nxtlvlyt/b-line) command for two B70s, from its [Nano guide](https://github.com/nxtlvlyt/b-line/blob/v1.4.4/docs/nemo-gpu-preview.md):
+[B-Line's](https://github.com/nxtlvlyt/b-line) command for two B70s, from its [Nano guide](https://github.com/nxtlvlyt/b-line/blob/v1.4.4/docs/nemo-gpu-preview.md):
 
 ```bash
 export ONEAPI_DEVICE_SELECTOR="level_zero:0,1"
@@ -15,8 +25,6 @@ build/bline-server --model ~/models/nemo-mxfp4-q8 --host 127.0.0.1 --port 8000 \
   --drafter 1 --drafter-model ~/models/nemochonk-dblaze2-v2 \
   --lookup 0 --graphs 1 --warmup 1
 ```
-
-**We changed:** `--context 262144`, `--prefix-cache 1` and `XEN_P2P_MODE=host`. Those come from an owner of two B70s with no direct link between the cards, who [reports it running well](https://github.com/nxtlvlyt/b-line/issues/72).
 
 - **Weights:** `nxtlvltech/NemoChonk-Nano-95B-A7B-B-Line-MXFP4-Q8`, 51.3 GiB. **Drafter:** `nxtlvltech/NemoChonk-Nano-95B-A7B-B-Line-DBlaze-V2`, the `hf-dflash2-v2-step4000` folder.
 - **Build:** no published image had Nano support when this was built. `docker/Dockerfile` with `-DXENITHIUM_NEMOCHONK=ON`, OpenSSL headers added, and compute-runtime 26.44, which the guide asks for. In that image the program is `build/xenithium-server`; `bline-server` is only an alias.
@@ -47,7 +55,7 @@ The same eight tasks, agent and four-at-once load as on [Swift's page](swift-qwe
 | `helm-unified-manifest-stream` | failed, hit the 90-minute limit | 90 min | 16 min, run alone |
 | `opa`, `oxvg`, `query-persist`, `sqlite-utils` | cut off by our stop, not counted | | |
 
-**2 of 4 finished, and about three times Swift's agent time** on the three tasks that ran to the end on both.
+Two of the four finished tasks passed. Agent time was about three times Swift's on the three that ran to the end on both.
 
 - **Writing:** 19 tok/s per request, against 113 with two short tasks running.
 - **Input reused from the cache:** 86%, against 98% for Swift. We halved the cache to fit system memory, which may be part of this.
@@ -55,7 +63,10 @@ The same eight tasks, agent and four-at-once load as on [Swift's page](swift-qwe
 
 `helm` ran out of time, so it says more about speed here than about the model. A machine with a direct link between the cards, or more system memory, could do much better.
 
-## On xe-serve: one request at a time
+## On xe-serve
+On v0.18.0 this serves one request at a time. **v0.19.0 (2026-12-22) changes that:** its [Nano guide](https://github.com/SergiioB/xe-serve/blob/v0.19.0/skills/xe-serve-model-playbooks/mistral/nemochonk.md) gives `--tp 2 --max-concurrent 16`. Not run here yet.
+
+**Launch script:** [`AGENT-UPGRADE-v0.16.1.md`](https://github.com/SergiioB/xe-serve/blob/v0.18.0/docs/AGENT-UPGRADE-v0.16.1.md), 2026-12-18, by the engine's author, for two Arc Pro B70s. **We changed:** nothing.
 
 ## Checkpoint
 `mistralai/NemoChonk-Nano-95B-A7B-Preview`, Mistral's own 4-bit weights, revision `8b1fcd46eae2`. 59 GB. Newest seen 2026-12-21: `001e8a39c5`.
@@ -86,7 +97,7 @@ The author measured, on two B70s: 163 to 172 tok/s, reading prompts at 6,791 tok
 
 **Ran here:** 71 tok/s, averaged over 153,982 tokens. 27.5 of 30.3 GiB used per card. That's less than half the author's speed. The likely reason is that this machine's cards sit at PCIe 3.0 x8 with no direct transfer between them, so splitting a model goes through system memory. We haven't proved that.
 
-It serves one request at a time across two cards.
+On v0.18.0 it serves one request at a time across two cards.
 
 ## Harness
 Terminal-Bench 2.0 through Harbor 0.28.0, 8 tasks, one at a time: **8 of 8** in 43 minutes, no GPU faults. One try each. These tasks don't use long inputs.
@@ -117,3 +128,4 @@ API results are for Mistral's hosted model, not this packed copy.
 - 2026-12-22: tried two requests at once on `faaa045`, built locally with `BUILD_KERNELS=local`. Failed on the first shared step, with and without MTP.
 - 2026-12-22: B-Line v1.4.4, released the same day. Two agents at once works: 6 of 7.
 - 2026-12-22: DeepSWE 1.1 on B-Line v1.4.4, four at once. 2 of 4 finished tasks passed, four cut off, 19 tok/s per request.
+- 2026-12-22: corrected this page. The B-Line settings are a mix of the guide and part of another owner's setup, and xe-serve v0.19.0 no longer limits Nano to one request at a time.

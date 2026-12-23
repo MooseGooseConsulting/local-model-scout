@@ -2,6 +2,7 @@
 
 **Status:** untested
 **Last changed:** 2026-12-21
+**Launch script:** [audit8mind's Qwen4 profile](https://github.com/audit8mind/strix-halo-64gb/blob/df28e78/profiles/qwen4.md), 2026-12-19, for one 64 GB Strix Halo.
 **In one line:** Swift-Qwen4-35B-A3B Q4_K_XL on Gufo 0.42.0, 4 slots of 256K (two full ones fit), 16-bit KV, MTP drafter, about 51 of 64 GB with one change, 34.5 tok/s each with four busy
 
 "A8" below is [audit8mind/strix-halo-64gb](https://github.com/audit8mind/strix-halo-64gb/tree/df28e78) at `df28e78`. Its author measured on one 64 GB GMKtec EVO-X2.

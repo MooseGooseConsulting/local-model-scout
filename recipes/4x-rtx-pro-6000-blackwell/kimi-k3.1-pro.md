@@ -2,6 +2,7 @@
 
 **Status:** lead. The published command pins about 388 GiB of RAM, more than this machine's virtual machine has.
 **Last changed:** 2026-12-21
+**Launch script:** [the publisher's model card](https://huggingface.co/brandonmusic/Kimi-K3.1-Pro-E8-1.15bpw/blob/gb202-tp4-offload/README.md), 2026-12-14, for four RTX PRO 6000s.
 **In one line:** 2.8T parameters at 1.15 bits on Flare, up to 16 sessions sharing 2.33M tokens, 8-bit KV, DFlash2 drafter (5 tokens), about 94 of 95.6 GiB per card, 40 tok/s
 
 ## Model

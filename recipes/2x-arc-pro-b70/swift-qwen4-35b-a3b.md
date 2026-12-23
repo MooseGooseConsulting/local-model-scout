@@ -1,7 +1,17 @@
 # Swift Qwen4-35B-A3B on 2x Arc Pro B70
 
 **Status:** works
-**In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit on xe-serve v0.18.0, one server on each card, 8 of 8 terminal tasks on every run so far, with three different coding agents; 130 to 153 tok/s per agent.
+**In one line:** a Qwen4 fine-tune that writes less, EXL3 4.17-bit weights and 8-bit KV on xe-serve v0.18.0, one server on each card, 2 agents per card, 25.1 GiB per card, 149 tok/s per agent.
+
+**Launch script:** [`serve-b70.sh`](https://huggingface.co/SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw/blob/c7150aa81672e161e6a2af3f5652d74a8b8b7b7e/serve-b70.sh), 2026-12-14, by the checkpoint's publisher, for one Arc Pro B70.
+**We changed:**
+- **Prefix cache on** (`--prefix-cache-mb 2048` in place of `--no-prefix-cache`). Agents send the whole conversation every turn, and this is the setting the [model card](https://huggingface.co/SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw/blob/c7150aa81672e161e6a2af3f5652d74a8b8b7b7e/README.md) gives for caching.
+- **No default reply limit** (left out `--default-max-tokens 16384`), so long answers aren't cut.
+- **Engine v0.18.0** instead of the v0.15.0-rc.2 it was written for.
+- **One server per card**, because there are two cards.
+- **Left out `XE_DFLASH_ROUND_LOG=1`**, which only adds logging. No reason was recorded.
+
+It has never been run here exactly as published.
 
 "Ran here" means measured on this machine on 2026-12-22.
 
@@ -29,7 +39,7 @@ hf download nxtlvltech/DBlaze-FT-Qwen4-35B-A3B --exclude "*.gguf" --local-dir "$
 hf download SharkQuant/Swift-Qwen4-35B-A3B-XeBit4.9 qwen4_vision.safetensors --revision 8718441be0bdf303c1a4483ae7f6de93db93c7a1 --local-dir "$MODELS/swift-vision"
 ```
 
-**Start one server on each card.** These are the settings in the publisher's own B70 script, [`serve-b70.sh`](https://huggingface.co/SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw/blob/c7150aa81672e161e6a2af3f5652d74a8b8b7b7e/serve-b70.sh):
+**Start one server on each card.** The publisher's settings, with the changes listed at the top:
 
 ```bash
 for d in 0 1; do
@@ -48,27 +58,25 @@ docker run -d --name swift-card$d --network host --device /dev/dri \
 done
 ```
 
-**We changed:** `--prefix-cache-mb 2048` in place of `--no-prefix-cache`, which is what the model card says to do for caching, and agents need it; xe-serve v0.18.0 in place of v0.15.0-rc.2; one server per card; no 16,384-token default reply limit.
-
-**For four sessions per card instead of two,** use the [Qwen4 recipe](qwen4-35b-a3b.md)'s command with this checkpoint. Every result below that isn't in the "publisher's setup" column used that one.
+**Our other command, which nobody published.** Before finding this script we ran Swift with the [stock Qwen4 command](qwen4-35b-a3b.md#serve), made for a different checkpoint and drafter. It opens four slots per card, but nobody has shown that four full 256K sessions fit. Several results below come from it, and they're marked **our mix**.
 
 ## Results
 Ran here 2026-12-22, a server on each card.
 
-| | Publisher's setup | Qwen4 recipe's command, with Swift | The same, with stock Qwen4 |
+| | Publisher's setup | Our mix | Stock Qwen4 on its own command |
 |---|---|---|---|
 | Terminal-Bench 2.0, 8 tasks, two at a time per card | 8 of 8 | 8 of 8, 8 of 8 | 7 of 8, 7 of 8 |
 | Writing, per request on those tasks | 149 tok/s | 153, 130 tok/s | 131, 127 tok/s |
 | Tokens written for the 8 tasks | 195K | 196K, 226K | 230K, 260K |
 | A new 246K prompt | 44 to 51 s | 49 to 52 s | 51 to 52 s |
 | The next turn of a conversation over 200K | 0.1 s | 0.1 s | 0.1 s |
-| Sessions per card | 2, sharing 524K tokens | 4 | 4 |
+| Slots per card | 2, sharing 524K tokens | 4, not tested full | 4, not tested full |
 | Peak memory per card | **25.1 GiB** | 30.3 GiB, full | 30.3 GiB, full |
 
-With terminus-2 the whole difference in score is one task, `cobol-modernization`: Swift passes it just as the time limit runs out, and Qwen4 isn't done by then. With the two agents below, Qwen4 passes it easily, so **the gap depends on the agent**. Swift does write about 13% to 15% less for the same work. Speed is the same within the spread of two runs.
+These runs show that it works and how fast it is. They don't show that Swift is better than Qwen4: the scores differ by one task that ran up against the clock.
 
 ## Other coding agents
-Same servers, same 8 tasks, two at a time on one card each. Harbor 0.28.0 with the agent installed inside the task container; these agents send no sampling settings, and replies were limited to 65,536 tokens.
+The first three rows and the two Qwen4 rows are on our mix. Same 8 tasks, two at a time on one card each. Harbor 0.28.0 with the agent installed inside the task container; these agents send no sampling settings, and replies were limited to 65,536 tokens.
 
 | Agent | Passed | Tokens written | Input reused | Writing, per request |
 |---|---|---|---|---|
@@ -82,12 +90,12 @@ Same servers, same 8 tasks, two at a time on one card each. Harbor 0.28.0 with t
 
 On Swift, pi and mini-swe-agent both finished all eight in about 15 minutes, `cobol-modernization` with time to spare. On Qwen4, pi failed `sanitize-git-repo` (wrong answer, not the clock). One try each.
 
-OpenHands failed `regex-log` and `overfull-hbox`, both wrong answers. Qwen Code ran out of time on `overfull-hbox`; its `regex-log` isn't counted because we stopped the run. **Use pi or mini-swe-agent.** These two ran on the publisher's settings and pi and mini-swe-agent on the four-slot command, so the server settings differ too.
+Every agent connected and finished tasks. OpenHands failed `regex-log` and `overfull-hbox`, both wrong answers. Qwen Code ran out of time on `overfull-hbox`; its `regex-log` isn't counted because we stopped the run. The server settings differ between rows, so this doesn't show which agent is best.
 
 The server listens on Docker's bridge address (`--host 172.17.0.1`) so agents inside the task containers can reach it without giving them the machine's own network.
 
 ## Long tasks: DeepSWE 1.1
-Real changes to real repos, graded by tests, on the two per-card servers, two tasks at a time per card. [DeepSWE 1.1](https://huggingface.co/datasets/datacurve/deep-swe) through Harbor 0.28.0 with [opencode](https://github.com/sst/opencode) v2 (window set to 262,144, replies to 65,536). Eight tasks drawn at random (seed 1222): `opa-template-string-reconstruction`, `kombu-virtual-queue-dead-lettering`, `oxvg-structural-selector-preservation`, `abs-stepped-slices`, `mnamer-daemon-watch-lifecycle`, `query-persist-restored-query-state`, `sqlite-utils-safe-import-checkpoints`, `helm-unified-manifest-stream`. Ran here 2026-12-22:
+**On our mix, not the publisher's setup.** Real changes to real repos, graded by tests, on the two per-card servers, two tasks at a time per card. [DeepSWE 1.1](https://huggingface.co/datasets/datacurve/deep-swe) through Harbor 0.28.0 with [opencode](https://github.com/sst/opencode) v2 (window set to 262,144, replies to 65,536). Eight tasks drawn at random (seed 1222): `opa-template-string-reconstruction`, `kombu-virtual-queue-dead-lettering`, `oxvg-structural-selector-preservation`, `abs-stepped-slices`, `mnamer-daemon-watch-lifecycle`, `query-persist-restored-query-state`, `sqlite-utils-safe-import-checkpoints`, `helm-unified-manifest-stream`. Ran here 2026-12-22:
 
 | | Swift | Stock Qwen4 |
 |---|---|---|
@@ -100,7 +108,7 @@ Real changes to real repos, graded by tests, on the two per-card servers, two ta
 | Input reused from the cache | 98% | 98% |
 | Writing, per request, two busy per card | 125 tok/s | 116 tok/s |
 
-**They solve about the same share, and Swift gets there in about 40% less time** because it writes 43% less. One try each. Swift's `helm` run was redone alone on a card, after a clash while building a test image stopped the first one.
+On these seven tasks Swift wrote 43% less than Qwen4 and took about 40% less time. One try each, and not yet repeated on the publisher's setup. Swift's `helm` run was redone alone on a card, after a clash while building a test image stopped the first one.
 
 The server has to listen where the task containers can reach it (`--host` on Docker's bridge address) and Harbor needs `--allow-agent-host` for it, because these tasks have no network. Harbor also needs Docker's buildx for its network-control image.
 
@@ -118,10 +126,10 @@ Changes: `XEN_PLE_RESIDENT=0` (two servers don't fit in 30 GB with the lookup ta
 - **Memory:** 16 slots of 256K sharing a pool of 1,048,576 tokens per card. System memory never dropped below 9 GiB free.
 - **Over the window:** a request whose input plus reply limit passes 262,144 tokens is refused with HTTP 400. A 246K prompt with a 16K reply limit was refused.
 
-xe-serve's [copy](#commands) did better on tasks; this one writes about 40% faster.
+It writes faster than the xe-serve copy. One run each, so that says nothing about quality.
 
 ## What's missing
-- Harder or longer tasks: eight short ones can't separate the two well.
+- A run of the publisher's script with nothing changed, on the current engine.
 - A second B-Line run.
 - Long tasks on the publisher's setup.
 
@@ -133,3 +141,4 @@ xe-serve's [copy](#commands) did better on tasks; this one writes about 40% fast
 - 2026-12-22: DeepSWE 1.1, 7 of 8 against stock Qwen4's 6 of 7, contexts to 223K, no GPU faults.
 - 2026-12-22: OpenHands SDK 6 of 8 and Qwen Code 6 of 7, on the publisher's setup, no GPU faults.
 - 2026-12-22: ran the publisher's own setup, 8 of 8. Now the main command: same results, less memory, and published for this model on this card.
+- 2026-12-22: corrected this page. It had said 8 of 8 on every run, which the OpenHands, Qwen Code and B-Line runs contradict, and it hadn't said which results came from our own mix.

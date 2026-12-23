@@ -1,16 +1,37 @@
 # 2x Intel Arc Pro B70
 
 ## What to run
-**Run [Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md), one server on each card.** It's the [Qwen4 setup](qwen4-35b-a3b.md) with a fine-tuned checkpoint: across the three coding agents both ran, it passed 32 of 32 terminal tasks against Qwen4's 29 of 32. With OpenHands and Qwen Code it did worse, 6 of 8 and 6 of 7, so use pi or mini-swe-agent. On eight long real-repo tasks they pass about equally (7 of 8 and 6 of 7), but Swift needs about 40% less time. NemoChonk Nano 95B, the bigger model, passed 2 of the 4 it finished and took about three times as long as Swift. [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md) also works for two agents with inputs of about 254K tokens, and it passed 6 of 8 terminal tasks. But it reads a new prompt that long in about 6 minutes, where Qwen4 reads 246K tokens in about 51 seconds. Later turns in the same conversation start in 1 second. Try Glimmer when its better published scores matter more than the wait.
+Pick on published benchmarks, then on speed and how many agents you need. All three have run here.
 
-| Option | Checkpoint and format | Engine | Memory used | Two 256K sessions at once | Terminal-Bench 2.0, same 8 tasks | Reading a long new prompt | Writing, per agent | Where the numbers came from |
-|---|---|---|---|---|---|---|---|---|
-| Qwen4-35B-A3B | EXL3 4.17-bit | xe-serve v0.18.0, one server per card | 30.3 GiB per card (pool fills it) | about 4 per card, worked out; not tested | 7 of 8, 2 at a time per card | 246K in about 51 s; next turn 0.1 s | 131 tok/s, 2 busy per card | ran here 2026-12-22 |
-| Swift Qwen4-35B-A3B | EXL3 4.17-bit | xe-serve v0.18.0, one server per card | 30.3 GiB per card (pool fills it) | about 4 per card, worked out; not tested | 8 of 8 twice, 2 at a time per card | 246K in about 52 s; next turn 0.1 s | 130 to 153 tok/s, 2 busy per card | ran here 2026-12-22 |
-| NemoChonk Nano 95B | MXFP4 and Q8 | B-Line v1.4.4, one server on both cards | 30.7 GiB per card | 4 slots of 256K; two over 200K ran at once | 6 of 7, 2 at a time | 220K in 84 s alone, about 170 s with two at once | 113 tok/s, 2 busy; 19 tok/s with 4 long tasks | ran here 2026-12-22 |
-| Muse Glimmer 1.5 30B | Meta INT4 | xe-serve v0.18.0, one server per card | 19.5 GiB per card | yes, both answered correctly | 6 of 8, 2 at a time | 254K in 370 to 376 s | 45 and 54 tok/s, 2 busy | ran here 2026-12-22 |
+1. **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md)**, one server per card. Scores near the top and leaves about 11 GiB free on each card. The catch is long prompts: a new one of 254K tokens takes about 6 minutes to read. The next turn takes 1 second.
+2. **[NemoChonk (Mistral 5) Nano 95B](nemochonk-nano-95b-a7b.md)**, one server across both cards. Scores about level with Glimmer and reads long prompts much faster. It fills both cards and most of the system memory, and it was slow here with four long tasks at once.
+3. **[Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md)**, one server per card. Scores lower, and it's the fastest of the three here. It's a fine-tune of [Qwen4](qwen4-35b-a3b.md) that writes less for the same work.
 
-Eight tasks are too few to rank these on quality. The long coding tasks, with inputs up to 223K tokens, are on [Swift's](swift-qwen4-35b-a3b.md#long-tasks-deepswe-11) and [Nano's](nemochonk-nano-95b-a7b.md#long-tasks-deepswe-11-four-at-a-time) pages.
+For quick decisions rather than coding, see [d3 27B](d3-27b-decision.md).
+
+| | Glimmer 1.5 30B | Nano 95B | Swift Qwen4-35B |
+|---|---|---|---|
+| **Published scores** | | | |
+| Artificial Analysis index v5.1 | 31.0 | 33.3 | 23.9 for plain Qwen4 |
+| Terminal-Bench 4.1 | 34.8% | 32.8% | 21.2% for plain Qwen4 |
+| **Setup** | | | |
+| Weights | Meta INT4 | MXFP4 and Q8 | EXL3 4.17-bit |
+| KV | 4-bit | 4-bit | 8-bit |
+| Drafter | Meta DFlash-2, INT4 | DBlaze V2 | DBlaze-FT |
+| Engine it ran on | xe-serve v0.18.0 | B-Line v1.4.4 | xe-serve v0.18.0 |
+| Launch script | [xe-serve's Muse guide](https://github.com/SergiioB/xe-serve/blob/v0.18.0/skills/xe-serve-model-playbooks/meta/muse-glimmer-15.md), 2026-12-19 | [B-Line's Nano guide](https://github.com/nxtlvlyt/b-line/blob/v1.4.4/docs/nemo-gpu-preview.md), 2026-12-22 | [the publisher's `serve-b70.sh`](https://huggingface.co/SharkQuant/Swift-Qwen4-35B-A3B-EXL3-4.17bpw/blob/c7150aa81672e161e6a2af3f5652d74a8b8b7b7e/serve-b70.sh), 2026-12-14 |
+| Did we change it? | no | yes | yes |
+| **Ran here, 2026-12-22** | | | |
+| Memory per card, of 30.3 GiB usable | 19.5 GiB | 30.7 GiB, full | 25.1 GiB |
+| Agents at once | 1 per card | 4 | 2 per card |
+| Reading a new long prompt | 254K in 370 to 376 s | 220K in 84 s | 246K in 44 to 51 s |
+| Writing, per agent | 45 and 54 tok/s | 113 tok/s with two short tasks, 19 with four long ones | 149 tok/s |
+
+The published scores are for the full models, read 2026-12-22. Swift isn't on either list, and its maker reports scores about level with plain Qwen4. Meta puts the loss from its INT4 copy at about 2%. Mistral released Nano in 4-bit.
+
+**Our own test runs don't rank these.** They show that a setup starts, answers sensibly, how fast it is and how much memory it takes. Eight tasks can't separate models that published suites measure on hundreds.
+
+**Newer engines are out.** xe-serve v0.19.0 and B-Line v1.4.5 came out on 2026-12-22, after most of these runs. v0.19.0 lets Glimmer and Nano serve several agents from one server. Not run here yet.
 
 ## What it's for
 Coding agents with long context. At least two sessions of 256K tokens at once.
@@ -33,15 +54,15 @@ llama.cpp (SYCL or Vulkan), vLLM for Intel GPUs, OpenVINO, Intel llm-scaler.
 
 Newest first. Models with a recipe are linked.
 
-- 2026-12-22 **[d3 27B](d3-27b-decision.md)** (decision model, not for coding): works on one card, 91.6% against Kev 27B's 88.7% on DecideBench v2.
+- 2026-12-22 **[d3 27B](d3-27b-decision.md)** (decision model, not for coding): works on one card.
 - 2026-12-22 **[Nanbeige4.3-33B](https://huggingface.co/Nanbeige/Nanbeige4.3-33B-INT4)** (B-Line has a preset): passed over, doesn't meet the need. The engine says one 256K session needs 26.8 GiB of KV memory at 8-bit, and one card has 13.9 GiB free; split over both cards it still can't hold two. One card tops out at 120,832 tokens. Good scores by the maker.
-- 2026-12-22 **[NemoChonk Nano 95B A7B](nemochonk-nano-95b-a7b.md)** (Mistral): works with several agents at once on B-Line v1.4.4, 6 of 7 terminal tasks, but too slow here on long ones: 2 of 4 finished tasks passed at 19 tok/s each. On xe-serve it passed 8 of 8, one request at a time.
+- 2026-12-22 **[NemoChonk Nano 95B A7B](nemochonk-nano-95b-a7b.md)** (Mistral): works with several agents at once on B-Line v1.4.4, though slowly on four long tasks. Also works on xe-serve v0.18.0, one request at a time.
 - 2026-12-22 **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md)** (Meta): works, one server on each card. The 2026-12-21 entry said it lost facts in long prompts. That was a mistake in the check: every real question was answered correctly, and what it "missed" was a planted instruction it refused as a prompt injection.
-- 2026-12-21 **[Nemotron-Labs-Cascade-3-30B-A3B](cascade-3-30b-a3b.md):** new, should fit with room to spare (33.6 GB of weights). Untested. Only the maker's scores for the full model, about level with Qwen4 or below.
+- 2026-12-21 **[Nemotron-Labs-Cascade-3-30B-A3B](cascade-3-30b-a3b.md):** new. xe-serve v0.19.0 publishes a command for one B70, but we haven't found the weights it uses. Untested. Only the maker's scores for the full model, about level with Qwen4 or below.
 - 2026-12-21 **Matilda Quokka 1 40B:** passed over for now. Maker's scores only, a dense 40B (slower per token), and a new architecture needing patched engines.
 - 2026-12-21 **Sage-Evolve-35B:** passed over for now. Maker's scores only. Claims strong long-context recall, so worth a look if someone independent confirms it.
 - 2026-12-21 **edama-petit 31B A3B:** passed over. Japanese-focused research preview, maker's scores only.
-- 2026-12-22 **[Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md):** works, 8 of 8 tasks against Qwen4's 7 on the same setup, on two runs each.
+- 2026-12-22 **[Swift Qwen4-35B-A3B](swift-qwen4-35b-a3b.md):** works, one server on each card.
 - 2026-12-21 **ThinkingCap-Qwen4** (a Qwen4 fine-tune that thinks less): not tried. Its copy for this engine has no published B70 command.
 - 2026-12-21 **Pack of Pups, Loyal 6GB** (very small ternary copies): passed over; this machine has room for bigger ones. One tester's Pups copy [finished 1 of 4 big builds against 4 of 4](https://zolotube.com/watch?v=7F0lFda-B8Q) for 4-bit Qwen4.
 - 2026-12-21 **Disciplined-Qwen4, Darwin 35B and other Qwen4 repacks:** passed over, not checked further.

@@ -3,6 +3,9 @@
 **Status:** works, slow to read long inputs
 **In one line:** Meta's INT4 weights on xe-serve v0.18.0, one server per card, two 254K-token sessions at once, 19.5 GiB used per card, 45 to 54 tok/s per agent on terminal tasks, about 6 minutes to read a new 254K-token prompt, 1 second for the next turn.
 
+**Launch script:** [xe-serve's Muse guide](https://github.com/SergiioB/xe-serve/blob/v0.18.0/skills/xe-serve-model-playbooks/meta/muse-glimmer-15.md), 2026-12-19, by the engine's author, for one Arc Pro B70. The [v0.19.0 guide](https://github.com/SergiioB/xe-serve/blob/v0.19.0/skills/xe-serve-model-playbooks/meta/muse-glimmer-15.md), 2026-12-22, gives the same command.
+**We changed:** nothing in the settings. We ran it once on each card.
+
 "Ran here" means measured on this machine on 2026-12-21 and 22. "Author" is the engine's author, on one B70 at 180 W unless it says otherwise.
 
 ## What it is
@@ -91,24 +94,25 @@ xe-serve serve --model ~/models/Muse-Glimmer-1.5-30B-INT4 \
 | Writing at 208K to 254K | 36 tok/s at 256K | 12 to 24 tok/s each |
 | Peak memory | 19.2 GiB, with room for 1M tokens and no vision | 19.5 GiB per card |
 
-**Writing is slower than the author's and the machine isn't why.** Each step takes as long as theirs: 72 to 78 ms on the terminal tasks (theirs is 74 ms at 32K) and about 250 ms at 227K (theirs is 234 ms at 256K). Their 32K and 256K tests got 8.5 tokens from each step. Our agents' thinking got 3 to 5.
+**Writing is slower than the author's, and we don't know why.** Their published speeds used `--dflash-k 11` and their command says 15, which is what ran here, so the two aren't directly comparable. Each step takes as long as theirs: 72 to 78 ms on the terminal tasks (theirs is 74 ms at 32K) and about 250 ms at 227K (theirs is 234 ms at 256K). Their 32K and 256K tests got 8.5 tokens from each step. Our agents' thinking got 3 to 5.
 
 **Long inputs.** Two prompts of 253,780 and 253,840 tokens ran at the same time, one per card. Each is Python's standard library with two questions, one about a line 15% of the way in and one 90% in. All four answers were right. Python's source is well known, so a model could know those lines already. Better proof is a made-up note 5% of the way in, which both answers' thinking quoted exactly. The token counts the server reported match the prompts, so nothing was cut.
 
 **LongCodeQA** ([`Steefano/LCB`](https://huggingface.co/datasets/Steefano/LCB), `989d5eff75`, 256K set) asks multiple-choice questions about real repos. Six of the 65 ran before time was up, over three repos of 208K to 227K tokens. Scoring is the benchmark's own. It got 3 of 6. Asked the same six without the repo, it also got 3, so the score says nothing about long inputs. The questions come from GitHub issue threads, and some answers aren't in the files: one is about who updates Paramiko on Anaconda, and `conda` isn't in that prompt once. In the Flask miss, the model found the one relevant line, 53% of the way into 208K tokens, and answered from it. The key follows the issue thread instead. Don't use this test here again without that control.
 
-**Terminal-Bench 2.0** ran through Harbor 0.28.0 with `terminus-2`, four tasks on each card, one at a time per card. Six passed: `fix-git`, `overfull-hbox`, `prove-plus-comm`, `regex-log`, `openssl-selfsigned-cert` and `log-summary-date-ranges`. `cobol-modernization` and `sanitize-git-repo` hit the task's 900 s limit with the work unfinished. Qwen4 passed 7 of the same 8 here, also losing `cobol-modernization` to the clock. These tasks stay under 55K tokens, so they say nothing about long inputs. About 89% of the input was reused between turns.
+**Terminal-Bench 2.0** ran through Harbor 0.28.0 with `terminus-2`, four tasks on each card, one at a time per card. Six passed: `fix-git`, `overfull-hbox`, `prove-plus-comm`, `regex-log`, `openssl-selfsigned-cert` and `log-summary-date-ranges`. `cobol-modernization` and `sanitize-git-repo` hit the task's 900 s limit with the work unfinished. These tasks stay under 55K tokens, so they say nothing about long inputs. About 89% of the input was reused between turns.
 
 ## Problems and fixes
 - **The earlier "lost facts in long prompts" was wrong.** That check planted a note in the files telling the model to start its answer with a code, and failed any answer without it. In all four failures both real questions were answered correctly. The model's thinking quotes the note, calls it a prompt injection and refuses it. Of seven such prompts so far, it followed the note in two and refused it in five. Meta scored it on resisting exactly that (1.3% of attacks got through on Siren AgentDojo). Score the two questions and ignore the note.
 - **Changing the end of a long prompt re-reads all of it.** A second question on the same 227K-token repo, sent as a new prompt, matched 227,270 tokens and still took 306 s. Adding a turn to the same conversation reuses it and starts answering in 1.0 s. Each server keeps one conversation, so an agent that changes server or shares one pays the full read again.
-- **v0.18.0 has a small error in how it reads prompts** over about 700 tokens: the same prompt can give slightly different numbers each time ([#215](https://github.com/SergiioB/xe-serve/issues/215)). Fixed in `main` by [#249](https://github.com/SergiioB/xe-serve/pull/249) on 2026-12-21, after v0.18.0. Move to the next release when it's out.
+- **v0.18.0 has a small error in how it reads prompts** over about 700 tokens: the same prompt can give slightly different numbers each time ([#215](https://github.com/SergiioB/xe-serve/issues/215)). Fixed in `main` by [#249](https://github.com/SergiioB/xe-serve/pull/249) on 2026-12-21, after v0.18.0. v0.19.0 came out on 2026-12-22. Not run here yet.
 - **Avoid for now:** Arcane v2.4, on a GGUF copy of these weights, timed out on a 254K prompt, and a card needed resetting afterwards. B-Line split over two B70s has an open report of GPU resets on kernel 7.0 ([#73](https://github.com/nxtlvlyt/b-line/issues/73)).
 
 ## What's missing
 - Quality on long coding work. Nothing here graded a real coding task with a long input, and nothing late in a prompt was something the model couldn't have known already.
 - The other 59 LongCodeQA questions.
-- `--dflash-k 11`.
+- `--dflash-k 11`, which the author's own speeds used.
+- xe-serve v0.19.0, which adds several agents per server for this model (`--max-concurrent`).
 - More than one session per card. There's memory for it, but in v0.18.0 this engine only does that with EXL3 weights and the prefix cache off, and agents need that cache.
 - Images.
 
@@ -133,3 +137,4 @@ xe-serve serve --model ~/models/Muse-Glimmer-1.5-30B-INT4 \
   `serve --model /model --dflash /draft --dflash-k 15 --kv-quant int4 --max-seq 262144 --prefix-cache --device 0` (and `--device 1`).
   Tests: LongCodeQA 256K, two prompts of about 253K tokens at once, then 8 Terminal-Bench 2.0 tasks.
 - 2026-12-22: ran it. Two 254K-token prompts at once, 6 LongCodeQA questions with and without the repo, 8 Terminal-Bench 2.0 tasks, and two conversations grown past 212K tokens. No GPU faults. Status moved from failed to works, after reading the answers behind the old failure.
+- 2026-12-22: corrected the note on writing speed. It had ruled out the machine as the cause, but the author's figures used a different drafter setting.

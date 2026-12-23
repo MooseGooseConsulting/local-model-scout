@@ -1,7 +1,10 @@
 # d3 27B, a decision model, on one Arc Pro B70
 
 **Status:** works
-**In one line:** TurinTech's IQ4_XS GGUF on llama.cpp (SYCL), 91.6% on DecideBench v2 against 88.7% for Kev 27B, 1.6 s per decision, 16.1 GiB of one card.
+**In one line:** TurinTech's IQ4_XS GGUF with 16-bit KV on llama.cpp (SYCL), reads prompts at 949 tok/s, 1.6 s per decision, 16.1 GiB of one card.
+
+**Launch script:** [the publisher's model card](https://huggingface.co/turintech/d3-27B-Artemis-GGUF/blob/f5190161555e9296e381bb16e40bf753a27c39da/README.md), 2026-11-16, for an RTX 5090. We found no published command for d3 on an Arc card.
+**We changed:** named the card, put every layer on it (`-ngl all`), and turned off two caches a one-shot model doesn't use.
 
 A decision model (also called System 1) takes a situation, a question and a few options, and returns one option with probabilities. It isn't for chat or coding.
 
@@ -45,13 +48,13 @@ docker run -d --name d3 --network host --device /dev/dri/renderD129 \
 | Card memory | 16.1 GiB | 18.4 GiB |
 | Same answers on the second pass | 450 of 450 | 450 of 450 |
 
-d3 alone was right on 16 questions and Kev alone on 8. That leans towards d3, but a gap that size can still be luck. Other boards split: 67.15 against 59.56 on the [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index)'s private tests, and level on [AIMultiple](https://aimultiple.com/system-one) (54.82 and 55.18).
+The gap between them here could be luck: d3 alone was right on 16 questions and Kev alone on 8. Published boards split: 67.15 against 59.56 on the [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index)'s private tests, and level on [AIMultiple](https://aimultiple.com/system-one) (54.82 and 55.18).
 
 On the benchmark's own page, hosted Jev 1.16 gets 97.3% in 115 ms, and the best self-hosted model, pplx-decider, 92.2% on an RTX PRO 6000.
 
 ## Problems
 - **One prompt can be at most 4,096 tokens** at these settings.
-- **Slow for a decision model.** Most of the time is reading the prompt. A faster engine or a smaller model is the next thing to look for.
+- **Slow for a decision model.** Most of the time is reading the prompt: 949 tok/s for d3 and 857 for Kev. Other engines have published 2,000 to 2,600 tok/s for a similar 27B on one B70. A faster engine or a smaller model is the next thing to look for.
 - The benchmark has no entry for either model. Both ran through its `kev-4b` slot with `KEV_BASE_URL` pointed at the server.
 
 ## Other routes

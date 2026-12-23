@@ -2,6 +2,8 @@
 
 **Status:** untested here
 **Last changed:** 2026-12-21
+**Launch script:** [`start.sh`](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090/blob/c97bc016e53fffdc1550801ce43fba045e2eff18/start.sh), 2026-12-18, by the setup's author, for one RTX 5090.
+**We changed:** nothing yet. It hasn't run here.
 **In one line:** Meta's NVFP4 checkpoint on patched vLLM, up to 4 sessions sharing 1.88M tokens of KV, NVFP4 KV, DFlash-2 drafter, 30.1 of 31.8 GiB, 256 to 296 tok/s on code
 
 "README", "config" and "serve" below are files in the author's repo at commit [`c97bc01`](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090/tree/c97bc016e53fffdc1550801ce43fba045e2eff18).

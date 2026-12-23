@@ -2,6 +2,8 @@
 
 **Status:** untested. Complete, but nobody has run it on this machine.
 **Last changed:** 2026-12-21
+**Launch script:** [HyperQwen's long-context guide](https://github.com/syv-ai/HyperQwen/blob/5db33c8/qwen4/docs/long-contexts.md?plain=1#L118), 2026-12-11, by the engine's authors. It runs [`serve.sh`](https://github.com/syv-ai/HyperQwen/blob/5db33c8/qwen4/serve.sh), 2026-12-14.
+**We changed:** nothing yet. It hasn't run here.
 **In one line:** `syvai/Qwen4-35B-A3B-HyperQwen` on HyperQwen (patched vLLM), 2 sessions of 256K, fp8 KV in system RAM, built-in MTP drafter, about 23 of 24 GiB, 216 to 234 tok/s for one session at 300K to 500K tokens.
 
 Links to files are at commit `5db33c8` unless they say otherwise. "Field run" is a user's test on their own RTX 3090, in [issue 578](https://github.com/syv-ai/HyperQwen/issues/578) and [issue 536](https://github.com/syv-ai/HyperQwen/issues/536).
