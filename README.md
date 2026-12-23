@@ -20,7 +20,7 @@ As of 2026-12-22, for coding agents with two or more sessions of 256K tokens. Ea
 "Ran here" means it works on this machine. Which model is better comes from published benchmarks, not from our test runs.
 
 ## Engines
-[ENGINES.md](ENGINES.md) lists the engines we know about: what each one is for, what it runs on, its stars, and whether it's still being worked on.
+[ENGINES.md](ENGINES.md) is a short list of the engines worth checking, by hardware: when to pick each one, its stars, and whether it's still being worked on. It also names the ones we dropped and why.
 
 ## Use it
 
